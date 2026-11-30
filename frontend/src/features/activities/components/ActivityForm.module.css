@@ -1,0 +1,28 @@
+.form {
+  margin-bottom: 10px;
+  padding: 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.form.plain {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.notice {
+  margin: 0 var(--dialog-gutter) 10px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.submit {
+  composes: primary from '../../../shared/styles/controls.module.css';
+}

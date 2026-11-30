@@ -1,0 +1,7 @@
+.attachButton {
+  composes: primary from '../../../shared/styles/controls.module.css';
+}
+
+.hint {
+  composes: muted from '../../../shared/styles/text.module.css';
+}

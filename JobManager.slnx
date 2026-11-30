@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JobManager.Domain/JobManager.Domain.csproj" />
+    <Project Path="src/JobManager.Infrastructure/JobManager.Infrastructure.csproj" />
+    <Project Path="src/JobManager.Application/JobManager.Application.csproj" />
+    <Project Path="src/JobManager/JobManager.csproj" />
+  </Folder>
+  <Folder Name="/outlook/">
+    <Project Path="outlook/JobManager.OutlookAddin/JobManager.OutlookAddin.csproj" />
+    <Project Path="outlook/TestHarness/TestHarness.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JobManager.Tests/JobManager.Tests.csproj" />
+  </Folder>
+</Solution>

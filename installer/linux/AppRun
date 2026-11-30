@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ ${1:-} != --install-user ]]; then
+    exec "$APPDIR/opt/job-manager/job-manager" "$@"
+fi
+
+directory="$HOME/.local/opt/job-manager"
+launcher="$HOME/.local/bin/job-manager"
+data="${XDG_DATA_HOME:-$HOME/.local/share}"
+version=$(sed -n 's/^X-AppImage-Version=//p' "$APPDIR/job-manager.desktop")
+image="$directory/JobManager-$version.AppImage"
+mkdir -p "$directory" "$(dirname "$launcher")"
+exec 9>"$directory/.install.lock"
+flock -x 9
+if [[ -e $launcher || -L $launcher ]]; then
+    previous=$(readlink "$launcher" || true)
+    if [[ $previous != "$directory"/JobManager-*.AppImage ]]; then
+        echo "Another launcher already exists at $launcher." >&2
+        exit 1
+    fi
+    installed=${previous##*/JobManager-}
+    installed=${installed%.AppImage}
+    if [[ $(printf '%s\n' "$version" "$installed" | sort -V | tail -1) != "$version" ]]; then
+        echo "Version $installed is already installed." >&2
+        exit 1
+    fi
+fi
+if pgrep -u "$(id -u)" -x job-manager >/dev/null; then
+    echo 'Close Job Manager before installing it.' >&2
+    exit 1
+fi
+stage=$(mktemp -d "$directory/.install.XXXXXXXX")
+trap 'rm -rf "$stage"' EXIT
+if ! [[ $APPIMAGE -ef $image ]]; then
+    install -m 755 "$APPIMAGE" "$stage/image"
+    mv -T "$stage/image" "$image"
+fi
+install -Dm644 "$APPDIR/job-manager.png" "$data/icons/hicolor/128x128/apps/job-manager.png"
+install -Dm644 "$APPDIR/job-manager.desktop" "$data/applications/job-manager.desktop"
+ln -sfnT "$image" "$launcher"
+echo "Installed Job Manager $version. Open Job Manager from the applications menu."

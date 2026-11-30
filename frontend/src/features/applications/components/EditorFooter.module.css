@@ -1,0 +1,7 @@
+.deleteButton {
+  composes: danger from '../../../shared/styles/controls.module.css';
+}
+
+.saveButton {
+  composes: primary from '../../../shared/styles/controls.module.css';
+}

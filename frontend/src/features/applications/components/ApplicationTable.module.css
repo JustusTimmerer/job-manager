@@ -1,0 +1,25 @@
+.layoutHint {
+  composes: muted small from '../../../shared/styles/text.module.css';
+  margin: 0 0 6px;
+}
+
+.table {
+  width: 100%;
+  min-width: var(--table-min-width);
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.table col {
+  width: var(--column-width);
+}
+
+.resizing,
+.resizing * {
+  cursor: col-resize !important;
+  user-select: none;
+}

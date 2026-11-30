@@ -1,0 +1,43 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px var(--page-gutter) 4px;
+}
+
+.filter {
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+}
+
+.filter.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  font-size: 12px;
+  text-align: center;
+}
+
+.filter[data-status]:not([data-status='all']) .count {
+  background: color-mix(in srgb, var(--status) 18%, var(--surface));
+  color: var(--status);
+}
+
+.summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.clearButton {
+  composes: linkButton from '../../../shared/styles/controls.module.css';
+}

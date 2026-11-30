@@ -1,0 +1,7 @@
+.section {
+  composes: section from './SettingsDialog.module.css';
+}
+
+.hint {
+  composes: muted small from '../../../shared/styles/text.module.css';
+}

@@ -1,0 +1,12 @@
+* text=auto
+
+*.cs text eol=crlf
+*.sh text eol=lf
+.githooks/* text eol=lf
+
+# Git ignores .mhtml files in tests/extraction/fixtures (see .gitignore). Keep their bytes unchanged if one is on disk.
+*.mhtml -text
+
+*.png binary
+*.ico binary
+*.msg binary

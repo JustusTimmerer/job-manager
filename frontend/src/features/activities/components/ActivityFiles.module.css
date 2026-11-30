@@ -1,0 +1,16 @@
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.fileButton {
+  composes: smallButton from '../../../shared/styles/controls.module.css';
+  color: var(--text);
+}
+
+.attachments {
+  composes: muted small from '../../../shared/styles/text.module.css';
+}

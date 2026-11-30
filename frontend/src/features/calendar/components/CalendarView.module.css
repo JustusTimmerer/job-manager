@@ -1,0 +1,11 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 300px);
+  gap: 20px;
+  align-items: start;
+}
+
+.loading {
+  composes: muted small from '../../../shared/styles/text.module.css';
+  margin: 0;
+}

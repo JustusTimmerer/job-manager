@@ -1,0 +1,15 @@
+.hint {
+  composes: muted small from '../../../shared/styles/text.module.css';
+}
+
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.failed {
+  margin-bottom: 10px;
+}

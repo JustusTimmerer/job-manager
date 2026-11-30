@@ -1,0 +1,10 @@
+.failure {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: var(--page-gutter);
+}
+
+.reload {
+  composes: primary from '../../shared/styles/controls.module.css';
+}

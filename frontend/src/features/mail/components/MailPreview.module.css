@@ -1,0 +1,28 @@
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+}
+
+.subject {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.meta {
+  composes: muted small from '../../../shared/styles/text.module.css';
+}
+
+.previewText {
+  flex: 1;
+  margin-top: 8px;
+  padding: 10px 12px;
+  max-height: 420px;
+  overflow: auto;
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}

@@ -1,0 +1,15 @@
+.loading {
+  composes: muted from '../../../shared/styles/text.module.css';
+}
+
+.empty {
+  composes: muted from '../../../shared/styles/text.module.css';
+  padding: 40px 20px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-card);
+  text-align: center;
+}
+
+.heading {
+  composes: sectionHeading from '../../../shared/styles/text.module.css';
+}

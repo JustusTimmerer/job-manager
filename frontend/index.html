@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Manager</title>
+    <script>
+      // Sets the theme before the first paint, so the page does not flash.
+      // theme.test.ts runs this copy of the theme.ts rule against theme.ts.
+      (function () {
+        let setting = 'system';
+        // Without storage, the first paint uses the system theme.
+        try {
+          setting = localStorage.getItem('jobmanager.theme') || 'system';
+        } catch (failure) {
+          console.warn('The kept theme could not be read.', failure);
+        }
+        const dark =
+          setting === 'dark' ||
+          (setting !== 'light' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute(
+          'data-theme',
+          dark ? 'dark' : 'light',
+        );
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
+</html>

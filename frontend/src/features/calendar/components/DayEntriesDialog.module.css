@@ -1,0 +1,49 @@
+.message {
+  composes: muted from '../../../shared/styles/text.module.css';
+  margin: 0;
+}
+
+.entries {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-left: 3px solid var(--kind);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--kind) 14%, var(--surface));
+  text-align: left;
+}
+
+.entry > svg {
+  flex: none;
+  color: var(--kind);
+}
+
+/* Transparency would push done entries below 4.5:1, so they are muted. */
+.entry.done {
+  border-left-color: var(--stage-track);
+  background: var(--surface-2);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.company {
+  composes: muted from '../../../shared/styles/text.module.css';
+  margin-left: auto;
+}

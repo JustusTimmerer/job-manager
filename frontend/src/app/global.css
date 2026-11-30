@@ -1,0 +1,214 @@
+/* "System" resolves to light or dark in data-theme, so dark is defined once.
+   The values reach WCAG AA 4.5:1, also on tinted chips and selects. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef0f3;
+  --border: #d5d9e0;
+  --input-border: #8a94a6;
+  --text: #1c2230;
+  --muted: #586172;
+  --accent: #4f46e5;
+  --accent-fg: #4338ca;
+  --accent-text: #ffffff;
+  --danger: #b42318;
+  --warn-bg: #fff4dc;
+  --warn-text: #7a4a00;
+  --error-bg: #fdecec;
+  --error-text: #9b1c1c;
+  --success-bg: #e6f6ec;
+  --success-text: #11622f;
+  --row-hover: #f3f4fb;
+  --shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.15);
+  --backdrop: rgba(15, 23, 42, 0.45);
+  --stage-track: #c4cad3;
+  /* A mail is the sender's own design, made for a white page in both themes. */
+  --mail-background: #ffffff;
+
+  --status-bookmarked: #4b5563;
+  --status-inprogress: #1d4ed8;
+  --status-accepted: #166534;
+  --status-rejected: #b91c1c;
+  --status-notapplied: #9a3412;
+
+  --kind-email: #1d4ed8;
+  --kind-phone: #065f46;
+  --kind-video: #6d28d9;
+  --kind-onsite: #115e59;
+  --kind-note: #4b5563;
+  --kind-reminder: #92400e;
+  --overdue: #b91c1c;
+
+  --page-gutter: 24px;
+  --dialog-gutter: 22px;
+  --field-padding: 7px 10px;
+  --radius-control: 8px;
+  --radius-card: 10px;
+  --radius-pill: 999px;
+  --gap-control: 8px;
+  --gap-block: 10px;
+
+  color-scheme: light;
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+:root[data-theme='dark'] {
+  --bg: #14161b;
+  --surface: #1c1f26;
+  --surface-2: #262a33;
+  --border: #343a46;
+  --input-border: #6b7383;
+  --text: #e6e8ee;
+  --muted: #a3aab7;
+  --accent: #5b54e8;
+  --accent-fg: #a9a5ff;
+  --accent-text: #ffffff;
+  --danger: #ff8f7a;
+  --warn-bg: #3a2e14;
+  --warn-text: #f5c66b;
+  --error-bg: #3d1c1c;
+  --error-text: #ffa3a3;
+  --success-bg: #163324;
+  --success-text: #8ee8b3;
+  --row-hover: #232633;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  --backdrop: rgba(0, 0, 0, 0.6);
+  --stage-track: #4a5262;
+
+  --status-bookmarked: #a3b0c2;
+  --status-inprogress: #7cb4ff;
+  --status-accepted: #5ee08f;
+  --status-rejected: #ff8a8a;
+  --status-notapplied: #fdab6b;
+
+  --kind-email: #7cb4ff;
+  --kind-phone: #4fd8a7;
+  --kind-video: #b9a3ff;
+  --kind-onsite: #45dccb;
+  --kind-note: #a3b0c2;
+  --kind-reminder: #fcc94b;
+  --overdue: #ff8a8a;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: var(--surface-2);
+}
+
+button:disabled,
+button[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Darker than card borders, so control edges reach 3:1 on the background. */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: var(--field-padding);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+[data-status='bookmarked'] {
+  --status: var(--status-bookmarked);
+}
+/* Statuses from before the stage existed. They only appear in the history. */
+[data-status='inprogress'],
+[data-status='applied'],
+[data-status='interview1'],
+[data-status='interview2'] {
+  --status: var(--status-inprogress);
+}
+[data-status='accepted'] {
+  --status: var(--status-accepted);
+}
+[data-stage] {
+  --status: var(--accent-fg);
+}
+[data-status='rejected'] {
+  --status: var(--status-rejected);
+}
+[data-status='notapplied'] {
+  --status: var(--status-notapplied);
+}
+
+[data-kind='email'] {
+  --kind: var(--kind-email);
+}
+[data-kind='phone'] {
+  --kind: var(--kind-phone);
+}
+[data-kind='video'] {
+  --kind: var(--kind-video);
+}
+[data-kind='onsite'] {
+  --kind: var(--kind-onsite);
+}
+[data-kind='note'] {
+  --kind: var(--kind-note);
+}
+[data-kind='reminder'] {
+  --kind: var(--kind-reminder);
+}

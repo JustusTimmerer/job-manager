@@ -1,0 +1,35 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- Code-style rules from .editorconfig (the IDE#### family, including every naming
+         rule) are editor-only until this is set. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Nullable>enable</Nullable>
+    <!-- Nullable warnings only. TreatWarningsAsErrors would turn every future analyzer
+         addition into a build break. -->
+    <WarningsAsErrors>$(WarningsAsErrors);nullable</WarningsAsErrors>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Major.Minor.Feature.Patch. Each feature branch raises it, and the pre-push hook
+         checks that (README, "Branches and pull requests"). The installer builds read it. -->
+    <Version>1.0.5.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Pinned rather than floating, because a floating version changes the rule set
+         without a code change. -->
+    <SonarAnalyzerVersion>10.35.0.4138</SonarAnalyzerVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The rule engine the SonarQube and SonarLint C# plugins run, as a Roslyn analyzer, so
+         smells surface on every build. -->
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="$(SonarAnalyzerVersion)">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>
