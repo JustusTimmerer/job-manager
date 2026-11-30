@@ -1,0 +1,10 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.toolButton {
+  composes: smallButton from '../../../shared/styles/controls.module.css';
+}

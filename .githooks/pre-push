@@ -1,0 +1,60 @@
+#!/bin/sh
+# Creating develop or main on a new remote is allowed; later updates must come from pull requests.
+# A feature branch must carry a higher version than develop on this remote.
+remote="$1"
+
+version_of() {
+  git show "$1:Directory.Build.props" 2>/dev/null \
+    | sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' | head -n 1
+}
+
+# Each part compares as a number, and a missing part counts as 0.
+is_newer() {
+  awk -v a="$1" -v b="$2" 'BEGIN {
+    n = split(a, x, "."); m = split(b, y, "."); k = (n > m ? n : m)
+    for (i = 1; i <= k; i++) {
+      p = (i <= n ? x[i] + 0 : 0); q = (i <= m ? y[i] + 0 : 0)
+      if (p > q) exit 0
+      if (p < q) exit 1
+    }
+    exit 1
+  }'
+}
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/develop|refs/heads/main)
+      case "$remote_sha" in
+        *[!0]*)
+          echo "Pushing to '${remote_ref#refs/heads/}' is not allowed." >&2
+          echo "Push a feature branch and open a pull request into develop." >&2
+          exit 1
+          ;;
+      esac
+      ;;
+    refs/heads/feature/*)
+      case "$local_sha" in
+        *[!0]*)
+          if ! git rev-parse -q --verify "refs/remotes/$remote/develop" >/dev/null; then
+            echo "This clone has no copy of develop from '$remote', so the version check cannot run." >&2
+            echo "Run 'git remote set-branches --add $remote develop' and 'git fetch $remote'." >&2
+            echo "Then push again. Each later fetch keeps the copy of develop up to date." >&2
+            echo "If '$remote' has no develop yet, push develop alone first." >&2
+            echo "Push through a named remote, not an address." >&2
+            exit 1
+          fi
+          branch_version=$(version_of "$local_sha")
+          develop_version=$(version_of "refs/remotes/$remote/develop")
+          if ! is_newer "${branch_version:-0}" "${develop_version:-0}"; then
+            echo "The version of '${remote_ref#refs/heads/}' (${branch_version:-none}) must be higher than the version of develop on '$remote' (${develop_version:-none})." >&2
+            echo "Raise <Version> in Directory.Build.props: the third number for a new feature, the fourth for a fix or a small change." >&2
+            echo "Give \"version\" in extension/manifest.json the same number." >&2
+            echo "If develop moved on, run 'git fetch' and merge develop first." >&2
+            exit 1
+          fi
+          ;;
+      esac
+      ;;
+  esac
+done
+exit 0

@@ -1,0 +1,40 @@
+.locations {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.location {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.preferred {
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+/* One per line, because a location such as "Berlin, DE" has a comma. */
+.other {
+  flex-basis: 100%;
+  color: var(--muted);
+}
+
+.toggle {
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.toggle:hover {
+  color: var(--text);
+}
+
+.missing {
+  composes: muted from '../../../shared/styles/text.module.css';
+}

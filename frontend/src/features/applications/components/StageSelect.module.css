@@ -1,0 +1,67 @@
+/* A transparent select lies on top of the stage bars. */
+.stageSelect {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--field-padding);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.stageSelect.compact {
+  padding: 3px 6px;
+  border-color: transparent;
+  background: none;
+}
+
+.stageSelect:hover {
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+
+.stageSelect:focus-within {
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.stageSelect select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bars {
+  display: flex;
+  gap: 3px;
+}
+
+.bar {
+  flex: 1;
+  max-width: 18px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--stage-track);
+}
+
+.bar.reached {
+  background: var(--status);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.label.fieldLabel {
+  font-size: 14px;
+  font-weight: 400;
+}

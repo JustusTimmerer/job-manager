@@ -1,0 +1,55 @@
+# .NET
+bin/
+obj/
+publish/
+publish-old/
+*.user
+.vs/
+
+# Frontend
+node_modules/
+src/JobManager/wwwroot/
+*.tsbuildinfo
+
+# Real data and private files
+*.db
+*.db-wal
+*.db-shm
+/outlook.PNG
+
+# Unused npm stub
+/desktop/
+
+# Editors
+.vscode/
+.idea/
+
+# Browser profile for signed-in test captures, and the captured real job pages
+tests/extraction/.login-profile/
+tests/extraction/captures/
+tests/extraction/fixtures/*.mhtml
+
+# UI test output
+tests/ui/test-results/
+tests/ui/playwright-report/
+tests/ui/.state.json
+
+# Linux test output
+tests/linux/publish/
+tests/linux/output/
+
+# Installer and add-on build output
+installer/out/
+firefox/out/
+thunderbird/out/
+
+# Claude Code harness, kept out of the public repository
+/CLAUDE.md
+/DECISIONS.md
+/.claude/
+/frontend/CLAUDE.md
+/frontend/.claude/
+
+# Local screenshots and bug notes
+/bugs/
+/*.[pP][nN][gG]

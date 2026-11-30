@@ -1,0 +1,66 @@
+.kindPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-inline-size: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  composes: visuallyHidden from '../../../shared/styles/text.module.css';
+}
+
+/* The radio sits invisibly on top of its text, which carries the look of a
+   button. */
+.option {
+  position: relative;
+  display: flex;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.input:disabled {
+  cursor: default;
+}
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+
+.option:hover .text {
+  background: var(--surface-2);
+}
+
+.input:checked + .text {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+.input:disabled + .text {
+  opacity: 0.6;
+}
+
+.input:focus-visible + .text {
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.hint {
+  composes: muted from '../../../shared/styles/text.module.css';
+  flex-basis: 100%;
+  margin: 4px 0 0;
+}

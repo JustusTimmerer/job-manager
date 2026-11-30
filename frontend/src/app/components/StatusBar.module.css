@@ -1,0 +1,12 @@
+.statusbar {
+  padding: 6px var(--page-gutter);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  user-select: text;
+}
+
+.retry {
+  composes: linkButton from '../../shared/styles/controls.module.css';
+}

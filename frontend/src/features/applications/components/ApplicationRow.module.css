@@ -1,0 +1,76 @@
+.row {
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--row-hover);
+}
+
+.row td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.row:last-child td {
+  border-bottom: 0;
+}
+
+.row:last-child td:first-child {
+  border-bottom-left-radius: var(--radius-card);
+}
+
+.row:last-child td:last-child {
+  border-bottom-right-radius: var(--radius-card);
+}
+
+.company {
+  font-weight: 600;
+}
+
+/* The company opens the application from the keyboard; the row from the
+   pointer. It looks like the text it replaces. */
+.open {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.open:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.title {
+  font-weight: 500;
+}
+
+.clip {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.muted {
+  composes: muted from '../../../shared/styles/text.module.css';
+}
+
+.noReply {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--warn-text);
+}
+
+.linkCell a {
+  color: var(--accent-fg);
+  text-decoration: none;
+  font-size: 16px;
+}

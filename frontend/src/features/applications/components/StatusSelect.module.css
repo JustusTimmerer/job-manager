@@ -1,0 +1,24 @@
+.select {
+  width: auto;
+  min-width: 140px;
+  padding: 4px 8px;
+  border-color: color-mix(in srgb, var(--status) 45%, var(--border));
+  background: color-mix(in srgb, var(--status) 12%, var(--surface));
+  color: var(--status);
+  font-weight: 600;
+}
+
+.select option {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.select.cell {
+  width: 100%;
+  min-width: 0;
+  max-width: 170px;
+}
+
+.select.field {
+  width: 100%;
+}

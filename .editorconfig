@@ -1,0 +1,184 @@
+# C# conventions: mechanically enforceable rules only.
+
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Saved job pages (.mhtml in tests/extraction/fixtures, ignored by Git): an editor leaves them as they are.
+[*.mhtml]
+charset = unset
+insert_final_newline = false
+trim_trailing_whitespace = false
+
+[*.{cs,csx}]
+
+# Four spaces, no tabs
+indent_style = space
+indent_size = 4
+tab_width = 4
+end_of_line = crlf
+
+# File-scoped namespace declarations
+csharp_style_namespace_declarations = file_scoped:warning
+
+# Using directives outside the namespace
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_diagnostic.IDE0065.severity = warning
+
+# Allman braces
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# One statement, one declaration per line
+csharp_preserve_single_line_statements = false
+
+# No run of blank lines
+dotnet_diagnostic.IDE2000.severity = warning
+dotnet_style_allow_multiple_blank_lines_experimental = false
+csharp_style_allow_blank_lines_between_consecutive_braces_experimental = false:warning
+
+# Line breaks before binary operators
+dotnet_style_operator_placement_when_wrapping = beginning_of_line
+
+# Arithmetic, shift and bitwise operators keep parentheses for clarity.
+# Elsewhere, no parentheses that precedence makes unnecessary, also not for a
+# mix of && and ||.
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity:warning
+dotnet_style_parentheses_in_other_binary_operators = never_if_unnecessary:warning
+dotnet_style_parentheses_in_relational_binary_operators = never_if_unnecessary:warning
+dotnet_style_parentheses_in_other_operators = never_if_unnecessary:warning
+
+# Braces always, including a single-line body
+csharp_prefer_braces = true:warning
+
+# is null and is not null, no Yoda conditions
+csharp_style_prefer_null_check_over_type_check = true:warning
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:warning
+csharp_style_prefer_pattern_matching = true:warning
+
+# Language keywords instead of runtime types
+dotnet_style_predefined_type_for_locals_parameters_members = true:warning
+dotnet_style_predefined_type_for_member_access = true:warning
+
+# var only when the type is apparent from the right-hand side (new, cast, LINQ query
+# and range variables).
+csharp_style_var_when_type_is_apparent = true:warning
+csharp_style_var_for_built_in_types = false:warning
+csharp_style_var_elsewhere = false:warning
+
+# No redundant ToString() inside an interpolation hole
+dotnet_style_prefer_simplified_interpolation = true:warning
+
+# Collection expressions
+dotnet_style_prefer_collection_expression = true:warning
+
+# Using statement instead of try-finally that only disposes
+csharp_prefer_simple_using_statement = true:warning
+
+# && and || instead of & and | in conditions.
+# On bool operands & and | compile and evaluate both sides, so the guard does not guard.
+dotnet_diagnostic.S2178.severity = warning
+
+# Pattern matching instead of `as` followed by a null check: one construct, one test.
+csharp_style_prefer_pattern_matching_over_as_with_null_check = true:warning
+dotnet_diagnostic.IDE0019.severity = warning
+
+# Target-typed new() and object initializers where the type is apparent
+csharp_style_implicit_object_creation_when_type_is_apparent = true:warning
+dotnet_style_object_initializer = true:warning
+
+# No this. qualification for members
+dotnet_style_qualification_for_method = false:warning
+dotnet_style_qualification_for_property = false:warning
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_event = false:warning
+
+# XML documentation is NOT required solution-wide. GenerateDocumentationFile goes on
+# where documented members exist and off where none do; solution-wide is what manufactures
+# the empty <param> tags.
+dotnet_diagnostic.CS1591.severity = none
+
+# --- Naming ----------------------------------------------------------------
+# No s_ or t_ prefixes: static fields use _camelCase like other private fields.
+
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+dotnet_naming_style.camel_case.capitalization = camel_case
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+dotnet_naming_style.i_prefixed_pascal_case.capitalization = pascal_case
+dotnet_naming_style.i_prefixed_pascal_case.required_prefix = I
+dotnet_naming_style.t_prefixed_pascal_case.capitalization = pascal_case
+dotnet_naming_style.t_prefixed_pascal_case.required_prefix = T
+
+# Interfaces start with I
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_rule.interfaces_are_i_prefixed.symbols = interfaces
+dotnet_naming_rule.interfaces_are_i_prefixed.style = i_prefixed_pascal_case
+dotnet_naming_rule.interfaces_are_i_prefixed.severity = warning
+
+# Generic type parameters carry a T prefix
+dotnet_naming_symbols.type_parameters.applicable_kinds = type_parameter
+dotnet_naming_rule.type_parameters_are_t_prefixed.symbols = type_parameters
+dotnet_naming_rule.type_parameters_are_t_prefixed.style = t_prefixed_pascal_case
+dotnet_naming_rule.type_parameters_are_t_prefixed.severity = warning
+
+# PascalCase for types and namespaces, and for properties, methods, events and
+# local functions at every accessibility
+dotnet_naming_symbols.types_and_namespaces.applicable_kinds = namespace, class, struct, enum, delegate
+dotnet_naming_rule.types_are_pascal_case.symbols = types_and_namespaces
+dotnet_naming_rule.types_are_pascal_case.style = pascal_case
+dotnet_naming_rule.types_are_pascal_case.severity = warning
+
+dotnet_naming_symbols.members.applicable_kinds = property, method, event, local_function
+dotnet_naming_rule.members_are_pascal_case.symbols = members
+dotnet_naming_rule.members_are_pascal_case.style = pascal_case
+dotnet_naming_rule.members_are_pascal_case.severity = warning
+
+# PascalCase for constants, including private ones
+dotnet_naming_symbols.constants.applicable_kinds = field, local
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_rule.constants_are_pascal_case.symbols = constants
+dotnet_naming_rule.constants_are_pascal_case.style = pascal_case
+dotnet_naming_rule.constants_are_pascal_case.severity = warning
+
+# Private and internal non-constant fields: _camelCase, statics included
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private, internal, private_protected
+dotnet_naming_rule.private_fields_are_underscore_camel_case.symbols = private_fields
+dotnet_naming_rule.private_fields_are_underscore_camel_case.style = underscore_camel_case
+dotnet_naming_rule.private_fields_are_underscore_camel_case.severity = warning
+
+# camelCase for parameters and locals
+dotnet_naming_symbols.parameters_and_locals.applicable_kinds = parameter, local
+dotnet_naming_rule.parameters_are_camel_case.symbols = parameters_and_locals
+dotnet_naming_rule.parameters_are_camel_case.style = camel_case
+dotnet_naming_rule.parameters_are_camel_case.severity = warning
+
+# --- Build enforcement ---------------------------------------------------
+# Everything above is IDE-only until MSBuild opts in:
+#   <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+# With that set, these severities are what `dotnet build` reports.
+# All whitespace and formatting options above roll up into IDE0055.
+
+dotnet_diagnostic.IDE0055.severity = warning   # formatting: indent, braces, operator placement
+dotnet_diagnostic.IDE1006.severity = warning   # naming and casing rules
+dotnet_diagnostic.IDE0161.severity = warning   # file-scoped namespace
+dotnet_diagnostic.IDE0065.severity = warning   # using placement
+dotnet_diagnostic.IDE0011.severity = warning   # braces
+dotnet_diagnostic.IDE0041.severity = warning   # is null over ReferenceEquals
+dotnet_diagnostic.IDE0150.severity = warning   # null check over type check
+dotnet_diagnostic.IDE0007.severity = warning   # var when type is apparent
+dotnet_diagnostic.IDE0008.severity = warning   # explicit type when it is not
+dotnet_diagnostic.IDE0063.severity = warning   # simple using statement
+dotnet_diagnostic.IDE0090.severity = warning   # target-typed new
+dotnet_diagnostic.IDE0017.severity = warning   # object initializers
+dotnet_diagnostic.IDE0300.severity = warning   # collection expression
+dotnet_diagnostic.IDE0305.severity = warning   # collection expression
+dotnet_diagnostic.IDE0071.severity = warning   # simplified interpolation
+dotnet_diagnostic.IDE0047.severity = warning   # unnecessary parentheses
+dotnet_diagnostic.IDE0048.severity = warning   # parentheses for clarity

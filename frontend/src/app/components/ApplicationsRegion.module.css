@@ -1,0 +1,11 @@
+.loading {
+  composes: muted from '../../shared/styles/text.module.css';
+}
+
+.notice {
+  margin-bottom: 10px;
+}
+
+.clearButton {
+  composes: linkButton from '../../shared/styles/controls.module.css';
+}

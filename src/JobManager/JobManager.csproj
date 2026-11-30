@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>JobManager.Server</AssemblyName>
+    <RootNamespace>JobManager</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <FrontendDir>$(MSBuildProjectDirectory)/../../frontend</FrontendDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../JobManager.Application/JobManager.Application.csproj" GlobalPropertiesToRemove="SelfContained" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="JobManager.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="InstallFrontendPackages"
+          Inputs="$(FrontendDir)/package-lock.json"
+          Outputs="$(FrontendDir)/node_modules/.package-lock.json">
+    <Exec Command="npm ci" WorkingDirectory="$(FrontendDir)" />
+  </Target>
+
+  <Target Name="BuildFrontend"
+          BeforeTargets="BeforeBuild"
+          DependsOnTargets="InstallFrontendPackages"
+          Condition="'$(Configuration)' == 'Release' Or !Exists('wwwroot/index.html')">
+    <!-- A pattern in a target matches the files on disk, and the build deletes
+         the old ones. -->
+    <ItemGroup>
+      <None Remove="wwwroot/**" />
+    </ItemGroup>
+    <Exec Command="npm run build" WorkingDirectory="$(FrontendDir)" />
+    <ItemGroup>
+      <None Include="wwwroot/**" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+</Project>

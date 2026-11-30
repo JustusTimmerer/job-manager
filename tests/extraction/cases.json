@@ -1,0 +1,1425 @@
+[
+  {
+    "name": "synthetic-jsonld",
+    "fixture": "synthetic-jsonld.html",
+    "expect": {
+      "title": "Senior Software Developer (m/w/d)",
+      "company": "Woodgrove Bank",
+      "location": "Hamburg / Remote",
+      "employmentType": "Full time",
+      "salary": "65.000 – 80.000 EUR / year",
+      "description": {
+        "startsWith": "Join our team.\n\n• C#\n• React"
+      }
+    }
+  },
+  {
+    "name": "synthetic-foreign",
+    "fixture": "synthetic-foreign.html",
+    "expect": {
+      "title": "Backend Developer (m/w/d)",
+      "company": "Fabrikam GmbH",
+      "location": "Wien, AT / Zürich, ZH, CH / Hamburg"
+    }
+  },
+  {
+    "name": "synthetic-title-company",
+    "fixture": "synthetic-title-company.html",
+    "expect": {
+      "title": "Data Engineer",
+      "company": "Tailspin Toys",
+      "location": null,
+      "description": {
+        "startsWith": "About the job",
+        "excludes": [
+          "Similar jobs",
+          "Home of all"
+        ]
+      }
+    }
+  },
+  {
+    "name": "synthetic-microdata",
+    "fixture": "synthetic-microdata.html",
+    "expect": {
+      "title": "Platform Engineer",
+      "company": "Adventure Works",
+      "location": "Köln"
+    }
+  },
+  {
+    "name": "synthetic-nothing",
+    "fixture": "synthetic-nothing.html",
+    "expect": {
+      "title": "Welcome",
+      "company": null,
+      "location": null,
+      "employmentType": null,
+      "salary": null
+    }
+  },
+  {
+    "name": "synthetic-cookie-dialog",
+    "fixture": "synthetic-cookie-dialog.html",
+    "expect": {
+      "title": "Platform Engineer (m/w/d)",
+      "company": "Fabrikam",
+      "location": null,
+      "description": {
+        "startsWith": "Deine Aufgaben",
+        "includes": [
+          "Dein Profil"
+        ],
+        "excludes": [
+          "Cookies",
+          "Alle akzeptieren"
+        ]
+      }
+    }
+  },
+  {
+    "name": "synthetic-selection",
+    "fixture": "synthetic-selection.html",
+    "select": "#ad",
+    "expect": {
+      "title": "Data Engineer at Tailspin",
+      "company": null,
+      "description": {
+        "startsWith": "We need a data engineer with Python."
+      }
+    }
+  },
+  {
+    "name": "jsonld-html-description",
+    "fixture": "jsonld-html-description.html",
+    "expect": {
+      "description": {
+        "startsWith": "Über uns\n\nContoso baut Software für Häfen.\n\nDeine Aufgaben\n\n• Du betreibst unsere Plattform in der Cloud.\n• Du automatisierst",
+        "includes": [
+          "Terraform.\n\nDein Profil\n\nDu hast Erfahrung mit Linux und Netzwerken.\nDu arbeitest gern im Team.\n\nWir bieten\n\n• 30 Tage Urlaub\n• Ein Jobrad\n\nStandort\n\nHamburg\nRemote möglich\nGehalt\n\n50.000 EUR\nplus Bonus"
+        ],
+        "excludes": [
+          "<",
+          "Diese Seite zeigt"
+        ]
+      }
+    }
+  },
+  {
+    "name": "jsonld-escaped-p",
+    "fixture": "jsonld-escaped-p.html",
+    "expect": {
+      "description": {
+        "startsWith": "Du planst die Touren.\n\nDu sprichst mit dem Lager.",
+        "excludes": [
+          "<"
+        ]
+      }
+    }
+  },
+  {
+    "name": "jsonld-escaped-br",
+    "fixture": "jsonld-escaped-br.html",
+    "expect": {
+      "description": {
+        "startsWith": "Du planst die Touren.\nDu sprichst mit dem Lager.",
+        "excludes": [
+          "<"
+        ]
+      }
+    }
+  },
+  {
+    "name": "jsonld-escaped-li",
+    "fixture": "jsonld-escaped-li.html",
+    "expect": {
+      "description": {
+        "startsWith": "• Touren planen\n• Lager absprechen",
+        "excludes": [
+          "<"
+        ]
+      }
+    }
+  },
+  {
+    "name": "jsonld-escaped-ul",
+    "fixture": "jsonld-escaped-ul.html",
+    "expect": {
+      "description": {
+        "startsWith": "Jobrad und Kantine\n\nMehr dazu im Gespräch.",
+        "excludes": [
+          "<"
+        ]
+      }
+    }
+  },
+  {
+    "name": "jsonld-escaped-twice-tag-text",
+    "fixture": "jsonld-escaped-twice-tag-text.html",
+    "expect": {
+      "description": {
+        "startsWith": "Kein <div>-Chaos"
+      }
+    }
+  },
+  {
+    "name": "jsonld-escaped-div",
+    "fixture": "jsonld-escaped-div.html",
+    "expect": {
+      "description": {
+        "startsWith": "Touren planen\nLager absprechen",
+        "excludes": [
+          "<"
+        ]
+      }
+    }
+  },
+  {
+    "name": "jsonld-escaped-strong",
+    "fixture": "jsonld-escaped-strong.html",
+    "expect": {
+      "description": {
+        "startsWith": "Wir suchen dich für die Disposition.",
+        "excludes": [
+          "<"
+        ]
+      }
+    }
+  },
+  {
+    "name": "jsonld-description-angle-brackets",
+    "fixture": "jsonld-description-angle-brackets.html",
+    "expect": {
+      "description": {
+        "includes": [
+          "Du kennst <canvas> und WebGL"
+        ]
+      }
+    }
+  },
+  {
+    "name": "jsonld-empty-description",
+    "fixture": "jsonld-empty-description.html",
+    "expect": {
+      "description": {
+        "startsWith": "Stellenangebot Lagerhelfer"
+      }
+    }
+  },
+  {
+    "name": "jsonld-plain-description",
+    "fixture": "jsonld-plain-description.html",
+    "expect": {
+      "description": {
+        "startsWith": "Northwind Traders sucht eine Fachkraft für die Lagerverwaltung in Bremen.\nDu planst",
+        "excludes": [
+          "Unsere Seite zeigt"
+        ]
+      }
+    }
+  },
+  {
+    "name": "jsonld-teaser",
+    "fixture": "jsonld-teaser.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben",
+        "includes": [
+          "Du wertest die Daten"
+        ],
+        "excludes": [
+          "Kurz gesagt",
+          "Jetzt bewerben"
+        ]
+      }
+    }
+  },
+  {
+    "name": "jsonld-description-half-page",
+    "fixture": "jsonld-description-half-page.html",
+    "expect": {
+      "description": {
+        "startsWith": "Contoso sucht eine Fachkraft",
+        "excludes": [
+          "Lieferscheine"
+        ]
+      }
+    }
+  },
+  {
+    "name": "jsonld-places",
+    "fixture": "jsonld-places.html",
+    "expect": {
+      "location": "Leipzig / Bremen / Dresden / Potsdam / Kiel"
+    }
+  },
+  {
+    "name": "jsonld-single-place",
+    "fixture": "jsonld-single-place.html",
+    "expect": {
+      "location": "Kiel"
+    }
+  },
+  {
+    "name": "jsonld-street-city-list",
+    "fixture": "jsonld-street-city-list.html",
+    "expect": {
+      "location": "Berlin / Hamburg / München"
+    }
+  },
+  {
+    "name": "jsonld-street-address",
+    "fixture": "jsonld-street-address.html",
+    "expect": {
+      "location": "Hamburg / Kiel / Lübeck"
+    }
+  },
+  {
+    "name": "jsonld-employment-list",
+    "fixture": "jsonld-employment-list.html",
+    "expect": {
+      "employmentType": "Full time, Temporary"
+    }
+  },
+  {
+    "name": "jsonld-employment-text",
+    "fixture": "jsonld-employment-text.html",
+    "expect": {
+      "employmentType": "Permanent"
+    }
+  },
+  {
+    "name": "jsonld-employment-snake-case",
+    "fixture": "jsonld-employment-snake-case.html",
+    "expect": {
+      "employmentType": "Full time, Part time"
+    }
+  },
+  {
+    "name": "jsonld-employment-camel-case",
+    "fixture": "jsonld-employment-camel-case.html",
+    "expect": {
+      "employmentType": "FullTime"
+    }
+  },
+  {
+    "name": "jsonld-employment-free-text",
+    "fixture": "jsonld-employment-free-text.html",
+    "expect": {
+      "employmentType": "Vollzeit, Unbefristete Festanstellung nach TV-L"
+    }
+  },
+  {
+    "name": "jsonld-invalid-block",
+    "fixture": "jsonld-invalid-block.html",
+    "expect": {
+      "title": "Einkäufer (m/w/d)",
+      "company": "Northwind Traders"
+    }
+  },
+  {
+    "name": "jsonld-non-object-entries",
+    "fixture": "jsonld-non-object-entries.html",
+    "expect": {
+      "title": "Einkäufer (m/w/d)"
+    }
+  },
+  {
+    "name": "jsonld-text-values",
+    "fixture": "jsonld-text-values.html",
+    "expect": {
+      "company": "Fabrikam Medien GmbH",
+      "location": "Hamburg oder remote",
+      "salary": "nach Vereinbarung"
+    }
+  },
+  {
+    "name": "jsonld-object-values",
+    "fixture": "jsonld-object-values.html",
+    "expect": {
+      "company": "Contoso Pharma",
+      "location": "Graz, Steiermark, Österreich",
+      "salary": "4.500 EUR / month"
+    }
+  },
+  {
+    "name": "jsonld-salary-minimum",
+    "fixture": "jsonld-salary-minimum.html",
+    "expect": {
+      "salary": "40.000 EUR"
+    }
+  },
+  {
+    "name": "jsonld-salary-maximum",
+    "fixture": "jsonld-salary-maximum.html",
+    "expect": {
+      "salary": "55.000 EUR / year"
+    }
+  },
+  {
+    "name": "microdata-text-organization",
+    "fixture": "microdata-text-organization.html",
+    "expect": {
+      "company": "Northwind Traders"
+    }
+  },
+  {
+    "name": "microdata-organization-without-name",
+    "fixture": "microdata-organization-without-name.html",
+    "expect": {
+      "company": "Contoso Logistik"
+    }
+  },
+  {
+    "name": "microdata-places",
+    "fixture": "microdata-places.html",
+    "expect": {
+      "location": "Hamburg / Kiel"
+    }
+  },
+  {
+    "name": "microdata-employment",
+    "fixture": "microdata-employment.html",
+    "expect": {
+      "employmentType": "Teilzeit"
+    }
+  },
+  {
+    "name": "microdata-employment-schema-value",
+    "fixture": "microdata-employment-schema-value.html",
+    "expect": {
+      "employmentType": "Full time"
+    }
+  },
+  {
+    "name": "microdata-employment-free-text",
+    "fixture": "microdata-employment-free-text.html",
+    "expect": {
+      "employmentType": "Vollzeit, Unbefristete Festanstellung nach TV-L"
+    }
+  },
+  {
+    "name": "microdata-title",
+    "fixture": "microdata-title.html",
+    "expect": {
+      "title": "Cloud Engineer (m/w/d)"
+    }
+  },
+  {
+    "name": "company-normal-case",
+    "fixture": "company-normal-case.html",
+    "expect": {
+      "company": "Northwind Traders"
+    }
+  },
+  {
+    "name": "company-all-caps",
+    "fixture": "company-all-caps.html",
+    "expect": {
+      "company": "TAILSPIN24"
+    }
+  },
+  {
+    "name": "company-partly-caps",
+    "fixture": "company-partly-caps.html",
+    "expect": {
+      "company": "FABRIKAM Logistik GmbH"
+    }
+  },
+  {
+    "name": "company-acronym",
+    "fixture": "company-acronym.html",
+    "expect": {
+      "company": "NWT AG"
+    }
+  },
+  {
+    "name": "company-mostly-caps",
+    "fixture": "company-mostly-caps.html",
+    "expect": {
+      "company": "FABRIKAM"
+    }
+  },
+  {
+    "name": "breadcrumb-jsonld",
+    "fixture": "breadcrumb-jsonld.html",
+    "expect": {
+      "company": "Contoso GmbH"
+    }
+  },
+  {
+    "name": "breadcrumb-item-id",
+    "fixture": "breadcrumb-item-id.html",
+    "expect": {
+      "company": "Contoso GmbH"
+    }
+  },
+  {
+    "name": "breadcrumb-item-url",
+    "fixture": "breadcrumb-item-url.html",
+    "expect": {
+      "company": "Fabrikam AG"
+    }
+  },
+  {
+    "name": "breadcrumb-html",
+    "fixture": "breadcrumb-html.html",
+    "expect": {
+      "company": "Litware AG"
+    }
+  },
+  {
+    "name": "breadcrumb-class",
+    "fixture": "breadcrumb-class.html",
+    "expect": {
+      "company": "Northwind Traders"
+    }
+  },
+  {
+    "name": "breadcrumb-microdata",
+    "fixture": "breadcrumb-microdata.html",
+    "expect": {
+      "company": "Northwind Traders"
+    }
+  },
+  {
+    "name": "header-company-link",
+    "fixture": "header-company-link.html",
+    "expect": {
+      "company": "Fabrikam Logistik GmbH"
+    }
+  },
+  {
+    "name": "company-path-firma",
+    "fixture": "company-path-firma.html",
+    "expect": {
+      "company": "Litware AG"
+    }
+  },
+  {
+    "name": "company-path-company",
+    "fixture": "company-path-company.html",
+    "expect": {
+      "company": "Litware AG"
+    }
+  },
+  {
+    "name": "company-path-companies",
+    "fixture": "company-path-companies.html",
+    "expect": {
+      "company": "Litware AG"
+    }
+  },
+  {
+    "name": "company-path-employer",
+    "fixture": "company-path-employer.html",
+    "expect": {
+      "company": "Litware AG"
+    }
+  },
+  {
+    "name": "company-path-employers",
+    "fixture": "company-path-employers.html",
+    "expect": {
+      "company": "Litware AG"
+    }
+  },
+  {
+    "name": "company-path-cmp",
+    "fixture": "company-path-cmp.html",
+    "expect": {
+      "company": "Litware AG"
+    }
+  },
+  {
+    "name": "company-link-filter",
+    "fixture": "company-link-filter.html",
+    "expect": {
+      "company": "Fabrikam Logistik GmbH"
+    }
+  },
+  {
+    "name": "summary-company",
+    "fixture": "summary-company.html",
+    "expect": {
+      "company": "Fabrikam GmbH"
+    }
+  },
+  {
+    "name": "summary-company-at",
+    "fixture": "summary-company-at.html",
+    "expect": {
+      "company": "Fabrikam Ltd"
+    }
+  },
+  {
+    "name": "summary-company-stop-vom",
+    "fixture": "summary-company-stop-vom.html",
+    "expect": {
+      "company": "Contoso"
+    }
+  },
+  {
+    "name": "summary-company-stop-seit",
+    "fixture": "summary-company-stop-seit.html",
+    "expect": {
+      "company": "Fabrikam"
+    }
+  },
+  {
+    "name": "summary-company-stop-ab",
+    "fixture": "summary-company-stop-ab.html",
+    "expect": {
+      "company": "Northwind Traders"
+    }
+  },
+  {
+    "name": "summary-company-stop-in",
+    "fixture": "summary-company-stop-in.html",
+    "expect": {
+      "company": "Litware"
+    }
+  },
+  {
+    "name": "summary-company-stop-since",
+    "fixture": "summary-company-stop-since.html",
+    "expect": {
+      "company": "Fabrikam"
+    }
+  },
+  {
+    "name": "summary-company-stop-from",
+    "fixture": "summary-company-stop-from.html",
+    "expect": {
+      "company": "Contoso Coffee"
+    }
+  },
+  {
+    "name": "summary-company-stop-sentence",
+    "fixture": "summary-company-stop-sentence.html",
+    "expect": {
+      "company": "Contoso Logistik"
+    }
+  },
+  {
+    "name": "summary-company-stop-semicolon",
+    "fixture": "summary-company-stop-semicolon.html",
+    "expect": {
+      "company": "Contoso Logistik"
+    }
+  },
+  {
+    "name": "summary-company-stop-bracket",
+    "fixture": "summary-company-stop-bracket.html",
+    "expect": {
+      "company": "Contoso Logistik"
+    }
+  },
+  {
+    "name": "summary-company-digit",
+    "fixture": "summary-company-digit.html",
+    "expect": {
+      "company": "2Fabrikam AG"
+    }
+  },
+  {
+    "name": "summary-free-text",
+    "fixture": "summary-free-text.html",
+    "expect": {
+      "company": null
+    }
+  },
+  {
+    "name": "career-title-careers",
+    "fixture": "career-title-careers.html",
+    "expect": {
+      "company": "Litware"
+    }
+  },
+  {
+    "name": "career-title-guard",
+    "fixture": "career-title-guard.html",
+    "expect": {
+      "company": null
+    }
+  },
+  {
+    "name": "career-title-single-part",
+    "fixture": "career-title-single-part.html",
+    "expect": {
+      "company": null
+    }
+  },
+  {
+    "name": "career-title-site-name",
+    "fixture": "career-title-site-name.html",
+    "expect": {
+      "company": "Contoso"
+    }
+  },
+  {
+    "name": "career-title-site-name-german",
+    "fixture": "career-title-site-name-german.html",
+    "expect": {
+      "company": "Fabrikam"
+    }
+  },
+  {
+    "name": "career-title-site-name-capitals",
+    "fixture": "career-title-site-name-capitals.html",
+    "expect": {
+      "company": "Contoso"
+    }
+  },
+  {
+    "name": "career-title-career",
+    "fixture": "career-title-career.html",
+    "expect": {
+      "company": "Litware"
+    }
+  },
+  {
+    "name": "career-title-job-board",
+    "fixture": "career-title-job-board.html",
+    "expect": {
+      "company": null
+    }
+  },
+  {
+    "name": "career-title-no-site-name",
+    "fixture": "career-title-no-site-name.html",
+    "expect": {
+      "company": null
+    }
+  },
+  {
+    "name": "label-company",
+    "fixture": "label-company.html",
+    "expect": {
+      "company": "Contoso Deutschland GmbH"
+    }
+  },
+  {
+    "name": "label-company-unternehmen",
+    "fixture": "label-company-unternehmen.html",
+    "expect": {
+      "company": "Contoso Deutschland GmbH"
+    }
+  },
+  {
+    "name": "label-company-firma",
+    "fixture": "label-company-firma.html",
+    "expect": {
+      "company": "Contoso Deutschland GmbH"
+    }
+  },
+  {
+    "name": "label-company-company",
+    "fixture": "label-company-company.html",
+    "expect": {
+      "company": "Contoso Deutschland GmbH"
+    }
+  },
+  {
+    "name": "label-company-employer",
+    "fixture": "label-company-employer.html",
+    "expect": {
+      "company": "Contoso Deutschland GmbH"
+    }
+  },
+  {
+    "name": "label-company-guards",
+    "fixture": "label-company-guards.html",
+    "expect": {
+      "company": "Contoso GmbH"
+    }
+  },
+  {
+    "name": "location-collapsed-list",
+    "fixture": "location-collapsed-list.html",
+    "expect": {
+      "location": "Hamburg / Leipzig / Dresden"
+    }
+  },
+  {
+    "name": "location-areas",
+    "fixture": "location-areas.html",
+    "expect": {
+      "location": "Hamburg / Bremen / Kiel / Leipzig / Dresden"
+    }
+  },
+  {
+    "name": "location-postal-multiword",
+    "fixture": "location-postal-multiword.html",
+    "expect": {
+      "location": "Frankfurt am Main / Frankfurt an der Oder / Seefeld an Ilm / Freiburg im Breisgau / Neumarkt in der Oberpfalz / Rothenburg ob der Tauber"
+    }
+  },
+  {
+    "name": "location-summary-last",
+    "fixture": "location-summary-last.html",
+    "expect": {
+      "location": "Hamburg / Leipzig"
+    }
+  },
+  {
+    "name": "location-pin",
+    "fixture": "location-pin.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-pin-svg-marker",
+    "fixture": "location-pin-svg-marker.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-pin-svg-location",
+    "fixture": "location-pin-svg-location.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-pin-i-location",
+    "fixture": "location-pin-i-location.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-pin-i-map-pin",
+    "fixture": "location-pin-i-map-pin.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-pin-icon-location",
+    "fixture": "location-pin-icon-location.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-pin-guards",
+    "fixture": "location-pin-guards.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-header-line",
+    "fixture": "location-header-line.html",
+    "expect": {
+      "location": "United States, Multiple Locations"
+    }
+  },
+  {
+    "name": "location-header-line-guards",
+    "fixture": "location-header-line-guards.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-title-suffix",
+    "fixture": "location-title-suffix.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-title-dash",
+    "fixture": "location-title-dash.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-title-city-then-site",
+    "fixture": "location-title-city-then-site.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-summary-title",
+    "fixture": "location-summary-title.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-title-long-rest",
+    "fixture": "location-title-long-rest.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-title-digits",
+    "fixture": "location-title-digits.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-title-other-job",
+    "fixture": "location-title-other-job.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-title-en-dash",
+    "fixture": "location-title-en-dash.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-title-em-dash",
+    "fixture": "location-title-em-dash.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-title-bar-site",
+    "fixture": "location-title-bar-site.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-title-pipe",
+    "fixture": "location-title-pipe.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-title-exclamation",
+    "fixture": "location-title-exclamation.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-title-question",
+    "fixture": "location-title-question.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-title-full-stop",
+    "fixture": "location-title-full-stop.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-title-tab",
+    "fixture": "location-title-tab.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-title-employment",
+    "fixture": "location-title-employment.html",
+    "expect": {
+      "location": null
+    }
+  },
+  {
+    "name": "location-title-employment-note",
+    "fixture": "location-title-employment-note.html",
+    "expect": {
+      "location": "Hamburg"
+    }
+  },
+  {
+    "name": "location-title-dialog",
+    "fixture": "location-title-dialog.html",
+    "expect": {
+      "title": "Systemadministrator (m/w/d)",
+      "location": null
+    }
+  },
+  {
+    "name": "employment-summary",
+    "fixture": "employment-summary.html",
+    "expect": {
+      "employmentType": "Vollzeit"
+    }
+  },
+  {
+    "name": "employment-labels",
+    "fixture": "employment-labels.html",
+    "expect": {
+      "employmentType": "Teilzeit, Unbefristet"
+    }
+  },
+  {
+    "name": "employment-words",
+    "fixture": "employment-words.html",
+    "expect": {
+      "employmentType": "Full time, Part time, Werkstudent, Praktikum, Minijob, Freelance, Festanstellung, Befristet"
+    }
+  },
+  {
+    "name": "employment-words-english",
+    "fixture": "employment-words-english.html",
+    "expect": {
+      "employmentType": "Praktikum, Freelance"
+    }
+  },
+  {
+    "name": "employment-label-parts",
+    "fixture": "employment-label-parts.html",
+    "expect": {
+      "employmentType": "Vollzeit, Full time, Part time, Werkstudent, Praktikum, Minijob, Freelance, Festanstellung, Unbefristet, Befristet"
+    }
+  },
+  {
+    "name": "employment-outside-header",
+    "fixture": "employment-outside-header.html",
+    "expect": {
+      "employmentType": "Vollzeit"
+    }
+  },
+  {
+    "name": "employment-furniture-in-header",
+    "fixture": "employment-furniture-in-header.html",
+    "expect": {
+      "employmentType": "Vollzeit"
+    }
+  },
+  {
+    "name": "employment-header-past-teaser",
+    "fixture": "employment-header-past-teaser.html",
+    "expect": {
+      "employmentType": "Vollzeit"
+    }
+  },
+  {
+    "name": "employment-note-above-title",
+    "fixture": "employment-note-above-title.html",
+    "expect": {
+      "employmentType": "Vollzeit"
+    }
+  },
+  {
+    "name": "employment-hidden-details",
+    "fixture": "employment-hidden-details.html",
+    "expect": {
+      "employmentType": "Vollzeit"
+    }
+  },
+  {
+    "name": "employment-badge-note",
+    "fixture": "employment-badge-note.html",
+    "expect": {
+      "employmentType": "Vollzeit"
+    }
+  },
+  {
+    "name": "description-controls",
+    "fixture": "description-controls.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben",
+        "includes": [
+          "unserem Blog",
+          "jobs@contoso.example"
+        ],
+        "excludes": [
+          "Jetzt bewerben",
+          "Mehr über Contoso",
+          "Interner Hinweis"
+        ]
+      }
+    }
+  },
+  {
+    "name": "description-buttons",
+    "fixture": "description-buttons.html",
+    "expect": {
+      "description": {
+        "includes": [
+          "Bewirb dich bis zum Ende des Monats.",
+          "Fragen beantwortet das Team gern.",
+          "Unser Team"
+        ],
+        "excludes": [
+          "Jetzt bewerben",
+          "Stelle merken",
+          "Anzeige teilen",
+          "Anzeige drucken",
+          "Kontakt aufnehmen"
+        ]
+      }
+    }
+  },
+  {
+    "name": "description-long-link",
+    "fixture": "description-long-link.html",
+    "expect": {
+      "description": {
+        "includes": [
+          "Alle Informationen zu unseren Benefits"
+        ]
+      }
+    }
+  },
+  {
+    "name": "description-whitespace",
+    "fixture": "description-whitespace.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben",
+        "includes": [
+          "dokumentiert sind.\n\nDu planst die Touren",
+          "mit dem Lager ab.\n\nDein Profil"
+        ]
+      }
+    }
+  },
+  {
+    "name": "description-summary-fallback",
+    "fixture": "description-summary-fallback.html",
+    "expect": {
+      "description": {
+        "startsWith": "Stellenangebot Lagerhelfer (m/w/d) in Bremen"
+      }
+    }
+  },
+  {
+    "name": "summary-og-description",
+    "fixture": "summary-og-description.html",
+    "expect": {
+      "description": {
+        "startsWith": "Stellenangebot Lagerhelfer (m/w/d) in Kiel"
+      }
+    }
+  },
+  {
+    "name": "summary-twitter-description",
+    "fixture": "summary-twitter-description.html",
+    "expect": {
+      "description": {
+        "startsWith": "Stellenangebot Lagerhelfer (m/w/d) in Kiel"
+      }
+    }
+  },
+  {
+    "name": "description-deepest-container",
+    "fixture": "description-deepest-container.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben",
+        "excludes": [
+          "Bewirb dich jetzt"
+        ]
+      }
+    }
+  },
+  {
+    "name": "description-link-blocks",
+    "fixture": "description-link-blocks.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben",
+        "excludes": [
+          "Außendienst",
+          "Homeoffice"
+        ]
+      }
+    }
+  },
+  {
+    "name": "description-block-kinds",
+    "fixture": "description-block-kinds.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben im Lager",
+        "excludes": [
+          "Bewerbungen per Post"
+        ]
+      }
+    }
+  },
+  {
+    "name": "description-no-container",
+    "fixture": "description-no-container.html",
+    "expect": {
+      "description": {
+        "startsWith": "Stellenangebot Disponent"
+      }
+    }
+  },
+  {
+    "name": "description-title-outside",
+    "fixture": "description-title-outside.html",
+    "expect": {
+      "description": {
+        "startsWith": "Online seit zwei Tagen"
+      }
+    }
+  },
+  {
+    "name": "description-start-hidden-sibling",
+    "fixture": "description-start-hidden-sibling.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben"
+      }
+    }
+  },
+  {
+    "name": "description-start-other-sibling",
+    "fixture": "description-start-other-sibling.html",
+    "expect": {
+      "description": {
+        "startsWith": "Northwind Traders liefert"
+      }
+    }
+  },
+  {
+    "name": "description-start-after-title",
+    "fixture": "description-start-after-title.html",
+    "expect": {
+      "description": {
+        "startsWith": "You build the pipelines"
+      }
+    }
+  },
+  {
+    "name": "description-start-h4",
+    "fixture": "description-start-h4.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben"
+      }
+    }
+  },
+  {
+    "name": "description-start-h5",
+    "fixture": "description-start-h5.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben"
+      }
+    }
+  },
+  {
+    "name": "description-start-h6",
+    "fixture": "description-start-h6.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben"
+      }
+    }
+  },
+  {
+    "name": "furniture-weight",
+    "fixture": "furniture-weight.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben",
+        "excludes": [
+          "Unsere Bereiche",
+          "Willkommen auf der Karriereseite",
+          "Impressum",
+          "Ähnliche Stellen",
+          "Mit dem Absenden",
+          "Jobalarm",
+          "Merkliste",
+          "Weitere Themen",
+          "seit dreißig Jahren",
+          "Alle Angaben ohne Gewähr",
+          "Laufbands"
+        ]
+      }
+    }
+  },
+  {
+    "name": "furniture-attribute-on-html",
+    "fixture": "furniture-attribute-on-html.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben",
+        "includes": [
+          "Dein Profil"
+        ]
+      }
+    }
+  },
+  {
+    "name": "ad-dialog",
+    "fixture": "ad-dialog.html",
+    "expect": {
+      "title": "Systemadministrator (m/w/d)",
+      "location": "Erfurt",
+      "description": {
+        "startsWith": "Ihre Aufgaben",
+        "excludes": [
+          "Frühere Anzeige",
+          "alte Anzeige"
+        ]
+      }
+    }
+  },
+  {
+    "name": "dialog-hidden-headings",
+    "fixture": "dialog-hidden-headings.html",
+    "expect": {
+      "title": "Systemadministrator (m/w/d)"
+    }
+  },
+  {
+    "name": "dialog-short",
+    "fixture": "dialog-short.html",
+    "expect": {
+      "title": "Lagerist (m/w/d)"
+    }
+  },
+  {
+    "name": "dialog-collapsed",
+    "fixture": "dialog-collapsed.html",
+    "expect": {
+      "title": "Lagerist (m/w/d)"
+    }
+  },
+  {
+    "name": "dialog-smaller-than-page",
+    "fixture": "dialog-smaller-than-page.html",
+    "expect": {
+      "title": "Lagerist (m/w/d)"
+    }
+  },
+  {
+    "name": "dialog-not-modal",
+    "fixture": "dialog-not-modal.html",
+    "expect": {
+      "title": "Lagerist (m/w/d)"
+    }
+  },
+  {
+    "name": "dialog-consent-words",
+    "fixture": "dialog-consent-words.html",
+    "expect": {
+      "title": "Lagerist (m/w/d)"
+    }
+  },
+  {
+    "name": "ad-dialog-job-data",
+    "fixture": "ad-dialog-job-data.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben",
+        "excludes": [
+          "Familienunternehmen"
+        ]
+      }
+    }
+  },
+  {
+    "name": "ad-dialog-microdata",
+    "fixture": "ad-dialog-microdata.html",
+    "expect": {
+      "description": {
+        "startsWith": "Deine Aufgaben",
+        "excludes": [
+          "Familienunternehmen"
+        ]
+      }
+    }
+  },
+  {
+    "name": "ad-dialog-native",
+    "fixture": "ad-dialog-native.html",
+    "expect": {
+      "title": "Lagerist (m/w/d)"
+    }
+  },
+  {
+    "name": "ad-dialog-page-title",
+    "fixture": "ad-dialog-page-title.html",
+    "expect": {
+      "title": null
+    }
+  },
+  {
+    "name": "list-detail-pane",
+    "fixture": "list-detail-pane.html",
+    "expect": {
+      "title": "Data Engineer",
+      "description": {
+        "startsWith": "About the role"
+      }
+    }
+  },
+  {
+    "name": "list-detail-h1",
+    "fixture": "list-detail-h1.html",
+    "expect": {
+      "title": "Data Engineer"
+    }
+  },
+  {
+    "name": "list-detail-h3",
+    "fixture": "list-detail-h3.html",
+    "expect": {
+      "title": "Data Engineer"
+    }
+  },
+  {
+    "name": "heading-in-page-header",
+    "fixture": "heading-in-page-header.html",
+    "expect": {
+      "employmentType": "Vollzeit"
+    }
+  },
+  {
+    "name": "title-fallback",
+    "fixture": "title-fallback.html",
+    "expect": {
+      "title": "Cloud Engineer (m/w/d)"
+    }
+  },
+  {
+    "name": "title-document-title",
+    "fixture": "title-document-title.html",
+    "expect": {
+      "title": "Sachbearbeiter Einkauf (m/w/d)"
+    }
+  },
+  {
+    "name": "title-notification-count",
+    "fixture": "title-notification-count.html",
+    "expect": {
+      "company": "Litware"
+    }
+  },
+  {
+    "name": "title-company-guard",
+    "fixture": "title-company-guard.html",
+    "expect": {
+      "company": null
+    }
+  },
+  {
+    "name": "title-company-two-parts",
+    "fixture": "title-company-two-parts.html",
+    "expect": {
+      "company": null
+    }
+  }
+]

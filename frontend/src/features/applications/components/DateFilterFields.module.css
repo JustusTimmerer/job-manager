@@ -1,0 +1,22 @@
+.dates {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dates label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.hint {
+  composes: muted small from '../../../shared/styles/text.module.css';
+}
+
+.dates .hint {
+  margin: 0;
+}

@@ -1,0 +1,13 @@
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Web sources follow the ecosystem: two spaces, LF. Everything else about their form belongs
+# to Prettier and ESLint.
+[*.{ts,tsx,js,jsx,mjs,cjs,json,css,scss,html,md,yml,yaml}]
+indent_style = space
+indent_size = 2
+end_of_line = lf

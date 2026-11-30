@@ -1,0 +1,7 @@
+.duplicateLink {
+  composes: linkButton from '../../../shared/styles/controls.module.css';
+}
+
+.loading {
+  composes: muted from '../../../shared/styles/text.module.css';
+}

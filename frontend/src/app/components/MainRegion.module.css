@@ -1,0 +1,13 @@
+.content {
+  flex: 1;
+  overflow: auto;
+  padding: 12px var(--page-gutter) 24px;
+}
+
+.notice {
+  margin-bottom: 10px;
+}
+
+.content:focus {
+  outline: none;
+}

@@ -1,0 +1,3 @@
+.retry {
+  composes: linkButton from '../styles/controls.module.css';
+}

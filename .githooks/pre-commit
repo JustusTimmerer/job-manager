@@ -1,0 +1,11 @@
+#!/bin/sh
+branch=$(git symbolic-ref --short -q HEAD)
+case "$branch" in
+  develop|main)
+    echo "Commits on '$branch' are not allowed." >&2
+    echo "Start a feature branch with: git flow feature start <name>" >&2
+    echo "Then open a pull request into develop." >&2
+    exit 1
+    ;;
+esac
+exit 0

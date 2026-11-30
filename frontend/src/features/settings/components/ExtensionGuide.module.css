@@ -1,0 +1,29 @@
+.hint {
+  composes: muted small from '../../../shared/styles/text.module.css';
+}
+
+.steps {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+.steps li + li {
+  margin-top: 4px;
+}
+
+.path {
+  display: block;
+  margin: 4px 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.failed {
+  composes: small from '../../../shared/styles/text.module.css';
+  color: var(--danger);
+}

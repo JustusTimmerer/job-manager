@@ -1,0 +1,12 @@
+#!/bin/sh
+branch=$(git symbolic-ref --short -q HEAD)
+case "$branch" in
+  develop|main)
+    echo "Local merges into '$branch' are not allowed." >&2
+    echo "Push your branch with: git flow feature publish <name>" >&2
+    echo "Then open a pull request into develop." >&2
+    echo "Leave the stopped merge with: git merge --abort" >&2
+    exit 1
+    ;;
+esac
+exit 0

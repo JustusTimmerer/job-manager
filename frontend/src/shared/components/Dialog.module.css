@@ -1,0 +1,80 @@
+.dialog {
+  width: min(1040px, calc(100vw - 48px));
+  max-width: none;
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  background: var(--surface);
+  border: none;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.medium {
+  width: min(720px, calc(100vw - 48px));
+}
+
+.narrow {
+  width: min(620px, calc(100vw - 48px));
+}
+
+/* The body scrolls, so the footer stays visible in small windows. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 48px);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 18px var(--dialog-gutter) 10px;
+}
+
+.heading:focus {
+  outline: none;
+}
+
+.description {
+  composes: muted from '../styles/text.module.css';
+  margin: 4px 0 0;
+}
+
+.close {
+  composes: iconButton from '../styles/controls.module.css';
+}
+
+.notices {
+  display: contents;
+}
+
+.notices > *,
+.dropHint > * {
+  margin: 0 var(--dialog-gutter) 10px;
+}
+
+.notices > :empty {
+  margin: 0;
+}
+
+.body {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--dialog-gutter);
+  padding: 8px var(--dialog-gutter) 16px;
+  overflow: auto;
+}
+
+.footer {
+  display: flex;
+  gap: 10px;
+  padding: 14px var(--dialog-gutter);
+  border-top: 1px solid var(--border);
+}

@@ -1,0 +1,21 @@
+.hint {
+  composes: muted small from '../../../shared/styles/text.module.css';
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-control);
+}
+
+.notice {
+  margin-top: var(--gap-block);
+}
+
+.warning {
+  margin: 0 0 var(--gap-control);
+}
+
+.overwrite {
+  composes: danger from '../../../shared/styles/controls.module.css';
+}

@@ -1,0 +1,52 @@
+.mailBody {
+  margin-top: 8px;
+}
+
+.bodyTabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.bodyTabs button {
+  padding: 2px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.bodyTabs button.active {
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.hint {
+  composes: muted small from '../../../shared/styles/text.module.css';
+}
+
+.frame {
+  width: 100%;
+  height: 420px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--mail-background);
+}
+
+.mailText {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mailText.collapsed {
+  max-height: 9em;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+
+.toggleText {
+  composes: linkButton from '../../../shared/styles/controls.module.css';
+}

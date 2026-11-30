@@ -1,0 +1,219 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            tests/extraction/package-lock.json
+            tests/ui/package-lock.json
+
+      - name: Build the solution
+        run: dotnet build JobManager.slnx
+
+      - name: Test the server
+        run: dotnet test JobManager.slnx --no-build
+
+      # rustup installs the toolchain of shell/rust-toolchain.toml at the first cargo call.
+      - name: Check the format of the window program
+        working-directory: shell
+        run: cargo fmt --check
+
+      - name: Check the window program with clippy
+        working-directory: shell
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Test the window program
+        working-directory: shell
+        run: cargo test --locked
+
+      - name: Build the window program
+        working-directory: shell
+        run: cargo build --release --locked
+
+      - name: Install the frontend packages
+        working-directory: frontend
+        run: npm ci
+
+      - name: Check the frontend types
+        working-directory: frontend
+        run: npm run typecheck
+
+      - name: Lint the frontend
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Check the frontend format
+        working-directory: frontend
+        run: npm run format:check
+
+      - name: Test the frontend
+        working-directory: frontend
+        run: npm test
+
+      - name: Install the extraction test packages
+        working-directory: tests/extraction
+        run: npm ci
+
+      # The test finds Chrome in "C:\Program Files\Google\Chrome" (see tests/extraction/browser.mjs).
+      # The Windows runner image includes Chrome there.
+      - name: Test the job ad extraction
+        working-directory: tests/extraction
+        run: npm test
+
+      # The test builds the Firefox add-on. The job Firefox add-on runs it on
+      # Linux too.
+      - name: Test the extension
+        working-directory: tests/extension
+        run: npm test
+
+      - name: Test the Thunderbird add-in
+        working-directory: tests/thunderbird
+        run: npm test
+
+      # The UI tests in tests/ui (npm test) are not part of CI.
+      # These three steps check only the test code.
+      - name: Install the UI test packages
+        working-directory: tests/ui
+        run: npm ci
+
+      - name: Check the UI test types
+        working-directory: tests/ui
+        run: npm run typecheck
+
+      - name: Lint the UI tests
+        working-directory: tests/ui
+        run: npm run lint
+
+      - name: Check the UI test format
+        working-directory: tests/ui
+        run: npm run format:check
+
+  linux:
+    name: Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # The build also installs the frontend packages and builds the UI.
+      - name: Build the Linux version
+        run: dotnet publish src/JobManager -c Release -r linux-x64 --self-contained -o publish
+
+      # Tests that need Windows skip themselves on Linux.
+      - name: Test the server
+        run: dotnet test tests/JobManager.Tests
+
+  # Tauri builds on the oldest system that the program supports, so this job
+  # uses the base of shell/linux/Dockerfile.
+  shell:
+    name: Window program on Linux
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The development files that Tauri names for Debian and Ubuntu, without
+      # those of the bundler and the tray.
+      - name: Install the WebKitGTK and GTK development files
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev
+
+      - name: Check the format
+        working-directory: shell
+        run: cargo fmt --check
+
+      - name: Check with clippy
+        working-directory: shell
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Run the unit tests
+        working-directory: shell
+        run: cargo test --locked
+
+      - name: Build the program
+        working-directory: shell
+        run: cargo build --release --locked
+
+  # This job needs no .NET build, so a failed server test does not stop the
+  # add-on file.
+  firefox:
+    name: Firefox add-on
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: frontend/.nvmrc
+
+      - name: Test the extension
+        working-directory: tests/extension
+        run: npm test
+
+      # Mozilla signs the add-on. The owner downloads this unsigned file from
+      # the page of the run and uploads it to addons.mozilla.org.
+      - name: Build the Firefox add-on
+        run: node firefox/pack.mjs
+
+      - name: Keep the Firefox add-on
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: firefox-add-on
+          path: firefox/out/*.xpi
+          if-no-files-found: error

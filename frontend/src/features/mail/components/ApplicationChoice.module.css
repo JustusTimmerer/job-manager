@@ -1,0 +1,50 @@
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.group,
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  composes: visuallyHidden from '../../../shared/styles/text.module.css';
+}
+
+.heading {
+  composes: sectionHeading from '../../../shared/styles/text.module.css';
+}
+
+/* Composed rules can come later in the bundle, so an override needs the
+   parent. */
+.choice .heading {
+  margin: 6px 0 2px;
+}
+
+.pickList {
+  max-height: 220px;
+  overflow: auto;
+}
+
+.noMatch {
+  composes: muted small from '../../../shared/styles/text.module.css';
+}
+
+.newFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}

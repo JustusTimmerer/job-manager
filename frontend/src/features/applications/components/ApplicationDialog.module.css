@@ -1,0 +1,12 @@
+.tabs {
+  margin-top: 10px;
+}
+
+.details {
+  display: grid;
+  gap: var(--dialog-gutter);
+}
+
+.details.withSidebar {
+  grid-template-columns: 1fr minmax(12rem, 240px);
+}

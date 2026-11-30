@@ -1,0 +1,44 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.header h2 {
+  min-width: 180px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.navButton {
+  composes: smallButton from '../../../shared/styles/controls.module.css';
+}
+
+.newButton {
+  composes: primary from '../../../shared/styles/controls.module.css';
+}
+
+.notice {
+  margin: 12px var(--page-gutter) 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.weekday {
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}

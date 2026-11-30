@@ -1,0 +1,115 @@
+/* The add button fills the cell, the date and the entries lie on top of it. */
+.day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 104px;
+  padding: 4px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.day > * {
+  position: relative;
+}
+
+.day:hover {
+  background: var(--row-hover);
+}
+
+.day.outside {
+  background: var(--bg);
+}
+
+.day > .add {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.day > .add:hover {
+  background: none;
+}
+
+.day > .add:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.date {
+  align-self: flex-end;
+  min-width: 24px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.outside .date {
+  color: var(--muted);
+}
+
+.today .date {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.more {
+  composes: linkButton from '../../../shared/styles/controls.module.css';
+  composes: small from '../../../shared/styles/text.module.css';
+  align-self: flex-start;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 2px 5px;
+  border: 0;
+  border-left: 3px solid var(--kind);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--kind) 14%, var(--surface));
+  font-size: 12px;
+  text-align: left;
+  overflow: hidden;
+}
+
+.item > svg {
+  flex: none;
+  color: var(--kind);
+}
+
+/* Transparency would push done entries below 4.5:1, so they are muted. */
+.item.done {
+  border-left-color: var(--stage-track);
+  background: var(--surface-2);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.item.done > svg {
+  color: var(--muted);
+}
+
+.item.overdue {
+  border-left-color: var(--overdue);
+}
+
+.time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.company {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
