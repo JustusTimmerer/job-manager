@@ -1,6 +1,6 @@
 # Contributing to Job Manager
 
-Thank you for your interest. This file tells you how to send a change. The [README](README.md) describes the project, the requirements, and the tests.
+Thank you for your interest. This file tells you how to send a change. The [README](README.md) introduces the app. The [development guide](docs/development.md) covers building and testing it.
 
 ## Before you start
 
@@ -18,10 +18,10 @@ Thank you for your interest. This file tells you how to send a change. The [READ
    git config core.hooksPath .githooks
    ```
 
-4. Install the tools that the README lists under [Requirements](README.md#requirements): the .NET 10 SDK, Node.js, and Google Chrome.
+4. Install the tools listed under [Requirements](docs/getting-started.md#requirements): the .NET 10 SDK, Node.js, and Google Chrome.
 5. If your fork has no `develop`, run `git fetch upstream` and then `git push origin upstream/develop:refs/heads/develop` once.
 
-The hooks stop commits and merges on `develop` and `main`. They also check the version before a push, against `develop` of the remote that you push to. For you, this remote is your fork. The hooks stop each later push to `develop`, so keep the `develop` of your fork current with "Sync fork" on GitHub. The README section [Branches and pull requests](README.md#branches-and-pull-requests) explains the hooks.
+The hooks stop commits and merges on `develop` and `main`. They also check the version before a push, against `develop` of the remote that you push to. For you, this remote is your fork. The hooks stop each later push to `develop`, so keep the `develop` of your fork current with "Sync fork" on GitHub. The guide section [Branches and pull requests](docs/development.md#branches-and-pull-requests) explains the hooks.
 
 ## Make a change
 
@@ -42,7 +42,7 @@ The version has four numbers: Major.Minor.Feature.Patch. It is `<Version>` in `D
 - If your branch adds a feature, raise the third number by one and set the fourth to 0. Example: `1.0.4.0` becomes `1.0.5.0`.
 - If your branch only fixes a bug or makes a small change, raise the fourth number by one. Example: `1.0.4.0` becomes `1.0.4.1`.
 
-If another pull request raised the version of `develop` first, merge `develop` into your branch and raise the version again. The maintainer raises the version of Dependabot pull requests. The README section [Versions](README.md#versions) has the details.
+If another pull request raised the version of `develop` first, merge `develop` into your branch and raise the version again. The maintainer raises the version of Dependabot pull requests. The guide section [Versions](docs/development.md#versions) has the details.
 
 You do not need the `git flow` commands. If the branch name starts with `feature/`, plain Git works.
 
@@ -62,14 +62,14 @@ Run the commands that match the files you changed. A pull request must not break
 | The Outlook add-in | `outlook\TestHarness\bin\Debug\net48\TestHarness.exe --offline` |
 | The Thunderbird add-in | In `tests/thunderbird`: `npm test` |
 
-Run `npm ci` once in each folder that has a lockfile before its first test. The extension and Thunderbird test folders have no packages to install. The README describes each test: [server](README.md#test-the-server), [extension](README.md#test-the-extension), [extraction](README.md#test-the-job-ad-extraction), [frontend](README.md#check-the-frontend-code), [UI](README.md#test-the-user-interface), [Linux](README.md#test-on-linux-in-a-container), [Outlook add-in](README.md#test-the-outlook-add-in), and [Thunderbird add-in](README.md#test-the-thunderbird-add-in). On each pull request, GitHub runs the C# tests, frontend checks, extraction test, extension test and Thunderbird add-in test. It checks the window program on Windows and Linux and builds the unsigned Firefox add-on.
+Run `npm ci` once in each folder that has a lockfile before its first test. The extension and Thunderbird test folders have no packages to install. Each test is described in the development guide: [server](docs/development.md#test-the-server), [extension](docs/development.md#test-the-extension), [extraction](docs/development.md#test-the-job-ad-extraction), [frontend](docs/development.md#check-the-frontend-code), [UI](docs/development.md#test-the-user-interface), [Linux](docs/development.md#test-on-linux-in-a-container), [Outlook add-in](docs/development.md#test-the-outlook-add-in), and [Thunderbird add-in](docs/development.md#test-the-thunderbird-add-in). On each pull request, GitHub runs the C# tests, frontend checks, extraction test, extension test and Thunderbird add-in test. It checks the window program on Windows and Linux and builds the unsigned Firefox add-on.
 
 ## Test data
 
 - Use made-up names, such as Contoso, Litware, Fabrikam, or Northwind.
 - Use hosts that end in `.example`, and addresses such as `anna@contoso.example`.
 - Never commit a real job ad, a real mail, or a saved real page. Rebuild only the structure that you need as a small made-up page.
-- Never use your real data folder in a test. The README section [Development](README.md#development) shows how to start a separate instance.
+- Never use your real data folder in a test. The guide section [Development](docs/development.md#development) shows how to start a separate instance.
 
 ## Code conventions
 
