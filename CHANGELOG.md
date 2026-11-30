@@ -2,7 +2,7 @@
 
 All notable changes to this project appear in this file.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The version has four numbers, as the README describes under [Versions](README.md#versions).
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The version has four numbers, as described under [Versions](docs/development.md#versions).
 
 ## [Unreleased]
 
