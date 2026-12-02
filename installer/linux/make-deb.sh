@@ -20,6 +20,7 @@ chmod 755 "$app/job-manager" "$app/JobManager.Server" "$app/createdump"
 ln -s /opt/job-manager/job-manager "$pkg/usr/bin/job-manager"
 
 install -m 644 /stage/icon.png "$pkg/usr/share/icons/hicolor/128x128/apps/job-manager.png"
+cp -r /stage/licenses "$doc/licenses"
 install -m 644 /stage/THIRD-PARTY-NOTICES.md "$doc/THIRD-PARTY-NOTICES.md"
 
 cat > "$pkg/usr/share/applications/job-manager.desktop" <<'EOF'

@@ -1,3 +1,4 @@
+// Adapted from the Google Material Icons settings glyph, Apache License 2.0.
 const SETTINGS_ICON_PATH = [
   'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58',
   'a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96',

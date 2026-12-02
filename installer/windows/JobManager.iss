@@ -35,7 +35,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 WizardStyle=modern
-LicenseFile={#StageDir}\LICENSE.txt
+LicenseFile={#StageDir}\Setup-License.txt
 SetupIconFile=..\..\src\JobManager\app.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
@@ -73,6 +73,7 @@ Type: files; Name: "{userstartup}\{#AppName}.lnk"; Tasks: not autostart; Check: 
 Source: "{#StageDir}\app\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#StageDir}\addin\*"; DestDir: "{app}\OutlookAddin"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#StageDir}\extension\*"; DestDir: "{app}\extension"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#StageDir}\licenses\*"; DestDir: "{app}\licenses"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#StageDir}\LICENSE.txt"; DestDir: "{app}"
 Source: "..\..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"
 Source: "{#StageDir}\MicrosoftEdgeWebview2Setup.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: not IsWebView2Installed

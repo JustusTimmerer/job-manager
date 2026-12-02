@@ -1,6 +1,6 @@
 # Third-party notices
 
-Job Manager is under the [PolyForm Noncommercial License 1.0.0](LICENSE). The Windows setup and the Linux package also contain the components below. Each component keeps its own license. The links lead to the project of each component, where you find the full license text.
+Job Manager is under the [PolyForm Noncommercial License 1.0.0](LICENSE). The Windows setup and the Linux package also contain the components below. Each component keeps its own license. The installers include the texts and copyright notices in the `licenses` directory. On Linux this is under `/usr/share/doc/job-manager` (inside the AppImage for a portable install).
 
 The versions are those of the files `src/*/*.csproj`, `frontend/package-lock.json`, `shell/Cargo.lock`, and the build in the repository today.
 
@@ -15,7 +15,7 @@ The setup and the Linux package contain their own .NET runtime, so you do not ne
 | .NET runtime (Microsoft.NETCore.App) | 10.0.x | MIT | https://github.com/dotnet/runtime |
 | ASP.NET Core runtime (Microsoft.AspNetCore.App) | 10.0.x | MIT | https://github.com/dotnet/aspnetcore |
 
-The runtime packages carry their own `THIRD-PARTY-NOTICES.TXT` for the code inside the runtime. Find it in the `microsoft.netcore.app.runtime.<platform>` package on nuget.org.
+The runtime packages carry their own `THIRD-PARTY-NOTICES.TXT` for the code inside the runtime. The installer includes the license and third-party notices of both runtime packs under their exact package versions.
 
 ## NuGet packages in the app
 
@@ -52,6 +52,14 @@ The runtime packages carry their own `THIRD-PARTY-NOTICES.TXT` for the code insi
 | SQLitePCLRaw.provider.e_sqlite3 | 3.0.5 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
 
 Note on RtfPipe: its package states no license. The `LICENSE` file in its repository holds the MIT License.
+
+## Source for MPL-covered components
+
+The following revisions contain the source used to build the distributed components. Recipients may obtain and use their source under each component's own MPL terms.
+
+- [OpenMcdf 3.3.0 source](https://github.com/openmcdf/openmcdf/tree/11b5d876cdebb472f1845dfa55e9e9b953aed65f) (MPL-2.0)
+- [UTF.Unknown 2.7.0 source](https://github.com/CharsetDetector/UTF-unknown/tree/fd4c6fab634ef3783f8b5cb88e9ae9b2cc295ad5) (MPL-1.1)
+- [option-ext 0.2.0 source](https://github.com/soc/option-ext/tree/272f22fc9ea1ac6b08f01704af52c4ac338df4e2) (MPL-2.0)
 
 ## SQLite
 
@@ -244,6 +252,8 @@ The build packs these npm packages into the UI files of the app. The list holds 
 | @tanstack/react-query | 5.108.4 | MIT | https://tanstack.com/query |
 | @tanstack/query-core (used by react-query) | 5.108.4 | MIT | https://tanstack.com/query |
 
+The settings gear is adapted from [Google Material Icons, settings](https://github.com/google/material-design-icons/blob/master/src/action/settings/materialicons/24px.svg). Job Manager uses a modified SVG path. The Apache 2.0 license is included in `licenses/Material-Icons-Apache-2.0.txt`.
+
 ## Only in the Windows setup
 
 | Component | Version | License | Project |
@@ -284,6 +294,8 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
+Windows setup displays the WebView2 Runtime terms and SmartScreen disclosure. It installs the terms and the Inno Setup license in its `licenses` directory.
+
 The script `installer/build-windows.ps1` downloads the WebView2 bootstrapper from Microsoft and checks its signature. If WebView2 is missing, the setup runs the bootstrapper. The Microsoft Software License Terms for the Microsoft Edge WebView2 Runtime govern the bootstrapper and the runtime that it installs. Microsoft shows these terms on the WebView2 download page. The [distribution guide](https://learn.microsoft.com/microsoft-edge/webview2/concepts/distribution) of Microsoft says that an app can package the bootstrapper with its setup.
 
 The Outlook add-in and the Chrome extension in the setup use no third-party package.
@@ -291,3 +303,8 @@ The Outlook add-in and the Chrome extension in the setup use no third-party pack
 ## Only in the Linux package
 
 The Linux package does not contain WebKitGTK, GTK, or libsoup. Apt installs them as separate packages, each under its own license.
+
+
+## Only in the AppImage
+
+The [type-2 runtime](https://github.com/AppImage/type2-runtime/tree/fedfad51acc2860b2916a1eef32ba4a500ff31ef) includes musl, libfuse, squashfuse, zstd, zlib and mimalloc. Extract the image with `--appimage-extract`. Its `usr/share/doc/job-manager/appimage-runtime` folder contains the licenses, the runtime and library source needed to relink libfuse, the upstream patch, and rebuilding instructions in `RELINK.md`.

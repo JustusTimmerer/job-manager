@@ -25,6 +25,17 @@ curl -fsSL -H 'Accept: application/octet-stream' \
     https://api.github.com/repos/AppImage/type2-runtime/releases/assets/657374641 \
     -o "$stage/runtime"
 (cd "$stage" && echo '617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46  runtime' | sha256sum -c -)
+# Include corresponding source and the build recipe beside the static runtime.
+sources=usr/share/doc/job-manager/appimage-runtime
+mkdir -p "$sources"
+cp "$here/linux/appimage/"* "$sources/"
+fetch_source() {
+    curl -fsSL --retry 3 "$1" -o "$sources/$2"
+    echo "$3  $sources/$2" | sha256sum -c -
+}
+fetch_source https://codeload.github.com/AppImage/type2-runtime/tar.gz/fedfad51acc2860b2916a1eef32ba4a500ff31ef runtime-source.tar.gz e27ea3c837e9c660e1a9a2993b673ae93bbb53077330efba8654031e302d4e8e
+fetch_source https://github.com/libfuse/libfuse/releases/download/fuse-3.15.0/fuse-3.15.0.tar.xz fuse-3.15.0.tar.xz 70589cfd5e1cff7ccd6ac91c86c01be340b227285c5e200baa284e401eea2ca0
+fetch_source https://codeload.github.com/vasi/squashfuse/tar.gz/refs/tags/0.5.2 squashfuse-0.5.2.tar.gz db0238c5981dabbd80ee09ae15387f390091668ca060a7bc38047912491443d3
 mksquashfs . "$stage/filesystem" -noappend -all-root -comp zstd -no-progress >/dev/null
 output="$(dirname "$package")/JobManager-$version-x86_64.AppImage"
 cat "$stage/runtime" "$stage/filesystem" > "$stage/image"
