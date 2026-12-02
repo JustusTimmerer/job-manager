@@ -115,6 +115,7 @@ const chromeManifest = JSON.parse(
   fs.readFileSync(path.join(extensionFolder, 'manifest.json'), 'utf8'),
 );
 const manifest = firefoxManifest(chromeManifest);
+manifest.version = fs.readFileSync(path.join(here, 'VERSION'), 'utf8').trim();
 const files = [
   {
     name: 'manifest.json',

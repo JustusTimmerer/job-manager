@@ -14,6 +14,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ### Changed
 
+- Installer downloads now carry the bundled license texts and notices. The standalone add-ons include the project license, and the AppImage includes sources and instructions for rebuilding its runtime.
+
+- Job Manager and its Chrome, Firefox, Thunderbird and Outlook add-ons can ship independently within the same API major. Desktop-only updates no longer require a new add-on release.
+
 - The server allows an extension by the call, not by the sender. A `chrome-extension://` or a `moz-extension://` origin may send a job ad with `POST /api/captures`. A `moz-extension://` origin, which Firefox and Thunderbird both send, may also send a mail with `POST /api/mail-imports`, as long as the request names no application. For a `moz-extension://` origin, the server answers the CORS preflight of these two calls and adds `Access-Control-Allow-Origin` to their answers, because Firefox and Thunderbird do not apply a host permission that names a port. A request from a refused origin now gets a problem document with the reason.
 - Job Manager no longer saves your own mail addresses. The Outlook add-in and the Thunderbird add-in send them with each mail, and the app uses them only for that mail. A mail file that you drop or import counts as received until you change its direction. The update deletes the addresses that earlier versions saved.
 

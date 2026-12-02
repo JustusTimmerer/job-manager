@@ -17,7 +17,8 @@ const packScript = path.join(root, 'firefox', 'pack.mjs');
 const chromeManifest = JSON.parse(
   fs.readFileSync(path.join(extensionFolder, 'manifest.json'), 'utf8'),
 );
-const xpiName = `send-to-job-manager-firefox-${chromeManifest.version}.xpi`;
+const firefoxVersion = fs.readFileSync(path.join(root, 'firefox', 'VERSION'), 'utf8').trim();
+const xpiName = `send-to-job-manager-firefox-${firefoxVersion}.xpi`;
 
 function pack(outFolder) {
   execFileSync(process.execPath, [packScript, outFolder], { stdio: 'pipe' });
@@ -103,6 +104,7 @@ function firefoxManifestOf(entries) {
 
 function withoutBrowserKeys(manifest) {
   const {
+    version: _version,
     background: _background,
     browser_specific_settings: _settings,
     ...shared
@@ -148,11 +150,27 @@ test('Firefox manifest asks only for the port of the app', (t) => {
 test('Firefox manifest keeps the other keys of the Chrome manifest', (t) => {
   const manifest = firefoxManifestOf(unzip(pack(temporaryFolder(t))));
 
-  assert.equal(manifest.version, chromeManifest.version);
+  assert.equal(manifest.version, firefoxVersion);
   assert.deepEqual(
     withoutBrowserKeys(manifest),
     withoutBrowserKeys(chromeManifest),
   );
+});
+
+test('a Firefox-only release uses its own version in the manifest and filename', (t) => {
+  const checkout = temporaryFolder(t);
+  const firefox = path.join(checkout, 'firefox');
+  fs.mkdirSync(firefox);
+  for (const file of ['pack.mjs', 'namespace.js']) {
+    fs.copyFileSync(path.join(root, 'firefox', file), path.join(firefox, file));
+  }
+  fs.cpSync(extensionFolder, path.join(checkout, 'extension'), { recursive: true });
+  const nextVersion = '1.23.45.6';
+  fs.writeFileSync(path.join(firefox, 'VERSION'), nextVersion);
+
+  execFileSync(process.execPath, [path.join(firefox, 'pack.mjs')]);
+  const xpi = path.join(firefox, 'out', `send-to-job-manager-firefox-${nextVersion}.xpi`);
+  assert.equal(firefoxManifestOf(unzip(fs.readFileSync(xpi))).version, nextVersion);
 });
 
 test('Firefox add-on holds the extension files unchanged', (t) => {
@@ -165,6 +183,7 @@ test('Firefox add-on holds the extension files unchanged', (t) => {
     [...entries.keys()].sort(),
     ['manifest.json', 'namespace.js', ...extensionFiles].sort(),
   );
+  assert.deepEqual(entries.get('LICENSE'), fs.readFileSync(path.join(root, 'LICENSE')));
   for (const name of extensionFiles) {
     assert.deepEqual(
       entries.get(name),

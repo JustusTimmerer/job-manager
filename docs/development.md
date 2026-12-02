@@ -67,7 +67,11 @@ The scripts in the folder `installer` build the Windows setup and the Linux pack
 
 To build the Windows setup, run `installer\build-windows.ps1` in PowerShell. The script builds the server for Windows with its own .NET runtime, the window program with Rust, and the Outlook add-in. At the first run, it downloads the WebView2 bootstrapper from Microsoft and checks its signature. The result is `installer\out\JobManager-Setup-<version>.exe`, for example `installer\out\JobManager-Setup-1.0.4.0.exe`.
 
-To build the Firefox add-on, run `node firefox/pack.mjs` on Windows or Linux. It needs Node.js 24. The result is `firefox/out/send-to-job-manager-firefox-<version>.xpi`. The version comes from `extension/manifest.json`. Each run of the GitHub workflow CI also builds the file, in its job Firefox add-on. This job does not wait for the other jobs. On the page of the run, under Artifacts, download `firefox-add-on`. GitHub packs it as a zip file, which holds the `.xpi` file. Firefox installs only an add-on that Mozilla has signed. To sign the file, upload it in the Developer Hub of addons.mozilla.org as an add-on that you distribute on your own. Mozilla checks it and offers the signed file for download. Attach the signed file to the release. To try the unsigned file, open `about:debugging` in Firefox, click This Firefox, click Load Temporary Add-on, and select the file. Firefox removes such an add-on when it closes.
+To package Chrome from the release commit, create `installer/out` and run `git archive --format=zip --output=installer/out/send-to-job-manager-chrome-<version>.zip HEAD:extension` with the version in the Chrome manifest. The extension folder includes the project license so the unpacked copy on users' computers also retains the required notices.
+
+The desktop builds copy the bundled dependency notices from `installer/licenses` and the runtime notices from the exact NuGet packs selected by `dotnet publish`. When dependency versions change, update these bundled texts from the released packages and their upstream license and NOTICE files, together with the component table in `THIRD-PARTY-NOTICES.md`. The compressed Rust standard-library notices come from the pinned toolchain's `share/doc/rust/COPYRIGHT-library.html`. The AppImage also embeds the source and build instructions for its runtime. The Windows installer workflow tests the installed license files against the staging copies and saves the verified setup as an artifact.
+
+To build the Firefox add-on, run `node firefox/pack.mjs` on Windows or Linux. It needs Node.js 24. The result is `firefox/out/send-to-job-manager-firefox-<version>.xpi`. The version comes from `firefox/VERSION`. Each run of the GitHub workflow CI also builds the file, in its job Firefox add-on. This job does not wait for the other jobs. On the page of the run, under Artifacts, download `firefox-add-on`. GitHub packs it as a zip file, which holds the `.xpi` file. Firefox installs only an add-on that Mozilla has signed. Publish the Firefox add-on through the [Mozilla Developer Hub](https://addons.mozilla.org/developers/) using **On this site**. Build the matching reviewer source as described in [the Firefox build guide](../firefox/BUILD.md). After approval, link the Mozilla listing from the desktop release. To try the unsigned file, open `about:debugging` in Firefox, click This Firefox, click Load Temporary Add-on, and select the file. Firefox removes such an add-on when it closes.
 
 To build and test the Linux package, do these steps in PowerShell. On Windows, start Docker Desktop first. On Linux, the scripts use Podman, or Docker if Podman is missing.
 
@@ -110,13 +114,21 @@ The hooks protect only your own clone. On the Git server, protect `develop` and 
 
 ### Versions
 
-The version has four numbers, Major.Minor.Feature.Patch, for example `1.0.4.0`. It is `<Version>` in `Directory.Build.props`, and the app and its packages take it from there. The Chrome extension and the Thunderbird add-in need the same number in `"version"` in `extension/manifest.json` and `thunderbird/manifest.json`. Chrome and Thunderbird accept up to four numbers there. If a number differs, the unit test `ProductVersionTests` fails, so raise all three together. The Firefox add-on takes its version from `extension/manifest.json` when `firefox/pack.mjs` builds it. The pre-push hook reads only `Directory.Build.props`, so only this test finds a forgotten manifest. The `package.json` files of `frontend`, `tests/extension`, `tests/extraction`, `tests/thunderbird` and `tests/ui` have no `version` field, because they are not published.
+Job Manager and its four add-ons use independent four-part versions. The first number identifies the API contract between the desktop app and its add-ons.
 
-Each feature branch raises the version before its pull request. If the branch adds a feature, raise the third number by one and set the fourth to 0. For example, `1.0.4.0` becomes `1.0.5.0`. If the branch only fixes a bug or makes a small change, raise the fourth number by one. For example, `1.0.4.0` becomes `1.0.4.1`.
+| Product | Release version |
+| --- | --- |
+| Job Manager desktop app and installers | `Directory.Build.props` (`Version`) |
+| Chrome extension | `extension/manifest.json` (`version`) |
+| Firefox add-on | `firefox/VERSION` |
+| Thunderbird add-in | `thunderbird/manifest.json` (`version`) |
+| Outlook add-in | `outlook/JobManager.OutlookAddin/JobManager.OutlookAddin.csproj` (`Version`) |
 
-The pre-push hook compares the version of a feature branch with the version of `develop` on the remote. It uses `develop` as your clone last fetched it. If your clone has no copy of `develop` from the remote, the hook refuses the push. Then run `git remote set-branches --add <remote> develop` and `git fetch <remote>`. After that, each `git fetch` keeps your copy of `develop` up to date. If the remote has no `develop` yet, push `develop` alone first. If the branch version is not higher, the hook refuses the push. If another pull request raised the version of `develop` in the meantime, run `git fetch`, merge `develop` into your branch, and raise the version again.
+When the add-on API changes, including an addition to its contract, raise the major for all five products and release them together. This covers the capture and mail-import requests, responses and connection details used by the clients. Internal changes that preserve this contract can ship independently. Within the same major, desktop updates work with the existing add-ons. A desktop-only release needs no new browser or mail add-on submission. The Windows installer can continue to bundle the current Outlook add-in. Its file version follows its release version, while its assembly version stays at `1.0.0.0` for COM registration.
 
-Each new feature gets a new build of the packages. A fix gets a build only on request.
+For each product you release, raise the third number for a feature and reset the fourth to zero, or raise the fourth for a fix. For example, a desktop fix can advance Job Manager from `1.0.5.2` to `1.0.5.3` while the add-ons stay at `1.0.5.2`. Chrome and Firefox use shared capture code. When you ship a fix to both browsers, bump both browser versions.
+
+Before pushing a feature branch, fetch the remote's `develop`. The pre-push hook checks that a product's release version advanced. If another branch updated that product first, merge `develop` and adjust its version. The versioning test checks that all add-ons share the desktop API major.
 
 ## Test the server
 

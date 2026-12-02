@@ -43,6 +43,8 @@ foreach ($source in $files.Keys) {
     $to = Join-Path $stage $files[$source]
     Copy-Item -Path $from -Destination $to -Recurse -ErrorAction Stop
 }
+. (Join-Path $PSScriptRoot 'shared/copy-release-licenses.ps1')
+Copy-ReleaseLicenses $root $appStage (Join-Path $stage 'licenses')
 . (Join-Path $PSScriptRoot 'shared\convert-license.ps1')
 Write-PlainLicense (Join-Path $root 'LICENSE') (Join-Path $stage 'LICENSE') "`n"
 

@@ -5,7 +5,7 @@ Say what changes for the user, and why.
 ## Checklist
 
 - [ ] The pull request goes into `develop`, from a feature branch.
-- [ ] The version in `Directory.Build.props` and in `extension/manifest.json` is higher than on `develop`.
+- [ ] Each product being released has a higher version than on `develop`. Changes to the add-on API raise the common major version.
 - [ ] The tests that apply pass. See "Test commands" in `CONTRIBUTING.md`.
 - [ ] I added or changed tests for the new behavior.
 - [ ] If a user can see the change, I updated `README.md` and `CHANGELOG.md`.

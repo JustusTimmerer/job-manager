@@ -20,10 +20,13 @@ function Find-InnoCompiler {
         (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'),
         (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe')
     )
-    $found = if ($onPath) { $onPath.Source }
-        else {
-            $places | Where-Object { Test-Path $_ } | Select-Object -First 1
-        }
+    # Chocolatey puts an ISCC.exe launcher on PATH. The compiler's own
+    # installation contains the matching license and versioned uninstaller.
+    if ($onPath) { $places += $onPath.Source }
+    $found = $places | Where-Object {
+        (Test-Path -LiteralPath $_ -PathType Leaf) -and
+            (Test-Path -LiteralPath (Join-Path (Split-Path $_) 'license.txt') -PathType Leaf)
+    } | Select-Object -First 1
     if (-not $found) {
         throw ('Inno Setup 6.3 or later is missing. Install it with ' +
             '"winget install JRSoftware.InnoSetup", then run this ' +
@@ -118,10 +121,20 @@ $addinDll = Join-Path $addinStage 'JobManager.OutlookAddin.dll'
 $addinAssembly = [System.Reflection.AssemblyName]::GetAssemblyName($addinDll).FullName
 
 Copy-Item -Path (Join-Path $root 'extension') -Destination (Join-Path $stage 'extension') -Recurse
+. (Join-Path $PSScriptRoot 'shared/copy-release-licenses.ps1')
+Copy-ReleaseLicenses $root $appStage (Join-Path $stage 'licenses')
 . (Join-Path $PSScriptRoot 'shared\convert-license.ps1')
 $license = Join-Path $stage 'LICENSE.txt'
 Write-PlainLicense (Join-Path $root 'LICENSE') $license "`r`n"
-$licenseHash = (Get-FileHash -LiteralPath $license -Algorithm SHA256).Hash
+$windowsLicenses = Join-Path $stage 'licenses'
+Copy-Item -LiteralPath (Join-Path (Split-Path $iscc) 'license.txt') -Destination (Join-Path $windowsLicenses 'Inno-Setup.txt')
+$webViewTerms = Join-Path $PSScriptRoot 'windows/WebView2-Runtime-Terms.txt'
+Copy-Item -LiteralPath $webViewTerms -Destination $windowsLicenses
+$setupLicense = Join-Path $stage 'Setup-License.txt'
+$notice = 'Microsoft Edge WebView2 includes Microsoft Defender SmartScreen, which collects and sends information to Microsoft as described at https://aka.ms/privacy and https://learn.microsoft.com/microsoft-edge/privacy-whitepaper#smartscreen. By continuing, you agree to the following terms for the Microsoft component.'
+$sections = (Get-Content -Raw -LiteralPath $license), $notice, (Get-Content -Raw -Encoding UTF8 -LiteralPath $webViewTerms)
+[IO.File]::WriteAllText($setupLicense, ($sections -join "`r`n`r`n"), [Text.UTF8Encoding]::new($true))
+$licenseHash = (Get-FileHash -LiteralPath $setupLicense -Algorithm SHA256).Hash
 
 # Microsoft's Evergreen bootstrapper. Setup runs it only where WebView2 is missing.
 $bootstrapper = Join-Path $cache 'MicrosoftEdgeWebview2Setup.exe'
@@ -158,4 +171,8 @@ $compile = @(
     (Join-Path $root 'installer\windows\JobManager.iss')
 )
 Invoke-Step 'Building the setup...' { & $iscc @compile }
-Write-Host "The setup is $(Join-Path $out "JobManager-Setup-$version.exe")."
+$setup = Get-Item -LiteralPath (Join-Path $out "JobManager-Setup-$version.exe")
+$info = $setup.VersionInfo
+$actual = [version]::new($info.FileMajorPart, $info.FileMinorPart, $info.FileBuildPart, $info.FilePrivatePart)
+if ($actual -ne [version]$version) { throw "Expected setup version $version, found $actual." }
+Write-Host "The setup is $($setup.FullName)."
