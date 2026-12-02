@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Package the same binaries as build-deb.ps1 for a per-user install on Bazzite.
 set -euo pipefail
+umask 022
 package=$(realpath "${1:?Pass the amd64 .deb produced by installer/build-deb.ps1}")
 here=$(cd "$(dirname "$0")" && pwd)
 stage=$(mktemp -d)

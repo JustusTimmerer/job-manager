@@ -67,7 +67,6 @@ body='{"company":"Contoso GmbH","title":"Update Test","status":"bookmarked"}'
 created=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$api/api/applications" \
   -H 'Content-Type: application/json' -d "$body")
 check "[ '$created' = 201 ]" "the older version saves an application (answer $created)"
-old_program=$(md5sum "$(readlink -f /usr/bin/job-manager)" | cut -d' ' -f1)
 stop_app
 
 if apt-get install -y -qq "$deb" >/tmp/apt-update.log 2>&1; then
@@ -77,8 +76,17 @@ else
   fail "apt could not install the new package over the older one"
 fi
 check "[ '$(installed_version)' = '$version' ]" "dpkg reports version $(installed_version)"
-new_program=$(md5sum "$(readlink -f /usr/bin/job-manager)" | cut -d' ' -f1)
-check "[ '$old_program' != '$new_program' ]" "the program files are the new ones"
+# A desktop release can reuse the same native launcher. Compare the installed
+# payload with the package under test, including the licenses added by an update.
+reference=$(mktemp -d)
+dpkg-deb -x "$deb" "$reference"
+for path in /opt/job-manager /usr/share/doc/job-manager; do
+  if diff -qr "$reference$path" "$path"; then
+    pass "$path matches the release package"
+  else
+    fail "$path differs from the release package"
+  fi
+done
 
 if start_app; then pass "the new version answers"; else fail "the new version did not answer"; fi
 list=$(curl -s "$api/api/applications" || true)
