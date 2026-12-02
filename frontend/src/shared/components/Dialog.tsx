@@ -71,7 +71,7 @@ export function Dialog({
   }, []);
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Backdrop press dismisses, Tab cycles.
+    // eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions -- Backdrop press dismisses, Tab cycles.
     <dialog
       ref={dialog}
       className={classNames(

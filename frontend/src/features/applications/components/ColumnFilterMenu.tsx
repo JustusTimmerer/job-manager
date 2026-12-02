@@ -60,7 +60,7 @@ export function ColumnFilterMenu({
   const sortedBy = sort?.key === column.key ? sort.direction : null;
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Tab cycles in the popover.
+    // eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions -- Tab cycles in the popover.
     <div
       ref={menu}
       className={styles.menu}
