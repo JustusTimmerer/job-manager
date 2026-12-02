@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+    types: [opened, reopened, synchronize, edited]
   push:
     branches: [develop, main]
 
@@ -13,6 +14,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  routing:
+    name: GitFlow
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the source and target branches
+        shell: bash
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          SOURCE_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          case "$BASE" in
+            develop)
+              case "$HEAD" in
+                feature/?*) exit 0 ;;
+                dependabot/?*) [[ "$PR_AUTHOR" == 'dependabot[bot]' && "$SOURCE_REPO" == "$GITHUB_REPOSITORY" ]] && exit 0 ;;
+                hotfix/?*|release/?*) [[ "$SOURCE_REPO" == "$GITHUB_REPOSITORY" ]] && exit 0 ;;
+              esac
+              ;;
+            main)
+              case "$HEAD" in
+                develop|release/?*|hotfix/?*) [[ "$SOURCE_REPO" == "$GITHUB_REPOSITORY" ]] && exit 0 ;;
+              esac
+              ;;
+            *) exit 0 ;;
+          esac
+          echo "This PR does not follow the GitFlow routes in CONTRIBUTING.md." >&2
+          exit 1
+
   windows:
     name: Windows
     runs-on: windows-latest
