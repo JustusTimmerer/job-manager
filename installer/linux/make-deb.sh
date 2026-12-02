@@ -14,14 +14,17 @@ mkdir -p "$pkg/DEBIAN" "$pkg/opt" "$pkg/usr/bin" "$pkg/usr/share/applications" \
 
 cp -r /stage/app "$app"
 cp -r /stage/extension "$app/extension"
+# Minimal Ubuntu images exclude most of /usr/share/doc during installation.
+cp -r /stage/licenses "$app/licenses"
+install -m 644 /stage/THIRD-PARTY-NOTICES.md "$app/THIRD-PARTY-NOTICES.md"
+ln -s ../../../../opt/job-manager/licenses "$doc/licenses"
+ln -s ../../../../opt/job-manager/THIRD-PARTY-NOTICES.md "$doc/THIRD-PARTY-NOTICES.md"
 find "$app" -type d -exec chmod 755 {} +
 find "$app" -type f -exec chmod 644 {} +
 chmod 755 "$app/job-manager" "$app/JobManager.Server" "$app/createdump"
 ln -s /opt/job-manager/job-manager "$pkg/usr/bin/job-manager"
 
 install -m 644 /stage/icon.png "$pkg/usr/share/icons/hicolor/128x128/apps/job-manager.png"
-cp -r /stage/licenses "$doc/licenses"
-install -m 644 /stage/THIRD-PARTY-NOTICES.md "$doc/THIRD-PARTY-NOTICES.md"
 
 cat > "$pkg/usr/share/applications/job-manager.desktop" <<'EOF'
 [Desktop Entry]

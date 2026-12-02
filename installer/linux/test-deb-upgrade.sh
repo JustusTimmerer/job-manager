@@ -80,13 +80,12 @@ check "[ '$(installed_version)' = '$version' ]" "dpkg reports version $(installe
 # payload with the package under test, including the licenses added by an update.
 reference=$(mktemp -d)
 dpkg-deb -x "$deb" "$reference"
-for path in /opt/job-manager /usr/share/doc/job-manager; do
-  if diff -qr "$reference$path" "$path"; then
-    pass "$path matches the release package"
-  else
-    fail "$path differs from the release package"
-  fi
-done
+if diff -qr "$reference/opt/job-manager" /opt/job-manager; then
+  pass "installed program and license files match the release package"
+else
+  fail "installed program or license files differ from the release package"
+fi
+check "cmp $reference/usr/share/doc/job-manager/copyright /usr/share/doc/job-manager/copyright" "the project license matches the release package"
 
 if start_app; then pass "the new version answers"; else fail "the new version did not answer"; fi
 list=$(curl -s "$api/api/applications" || true)

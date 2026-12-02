@@ -1,6 +1,6 @@
 # Third-party notices
 
-Job Manager is under the [PolyForm Noncommercial License 1.0.0](LICENSE). The Windows setup and the Linux package also contain the components below. Each component keeps its own license. The installers include the texts and copyright notices in the `licenses` directory. On Linux this is under `/usr/share/doc/job-manager` (inside the AppImage for a portable install).
+Job Manager is under the [PolyForm Noncommercial License 1.0.0](LICENSE). The Windows setup and the Linux package also contain the components below. Each component keeps its own license. The installers include the texts and copyright notices in the `licenses` directory. On Linux this is under `/opt/job-manager` (inside the AppImage for a portable install).
 
 The versions are those of the files `src/*/*.csproj`, `frontend/package-lock.json`, `shell/Cargo.lock`, and the build in the repository today.
 
