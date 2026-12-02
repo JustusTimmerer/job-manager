@@ -169,6 +169,8 @@ The `frontend` folder has scripts that check the UI code. Run them in the `front
 - `npm run format:check` reports files whose form differs from the Prettier style. `npm run format` reformats them.
 - `npm test` runs the component tests with Vitest once.
 
+The frontend and UI tests run the TypeScript 7 compiler through the `typescript-native` npm alias. npm installs the TypeScript 6 compiler API separately for type-aware ESLint rules.
+
 ## Test the user interface
 
 The folder `tests/ui` holds Playwright tests for the user interface. The tests open every view and dialog in the light and in the dark theme. They make sure that the important elements are visible and not covered. They also run the axe color-contrast rule, which reports text below WCAG AA (4.5:1, or 3:1 for large text).

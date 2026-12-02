@@ -279,4 +279,6 @@ async function seed() {
   );
 
   await sendPendingMail();
+  // Seed a mail deferred with “Later” so the list shows the pending-mail button.
+  await api('POST', '/api/mail-captures/take');
 }

@@ -4,7 +4,7 @@
 
 ## Requirements
 
-To build the app, you need the .NET 10 SDK and Node.js 22.12 or a later 22 version, Node.js 24, or Node.js 26 or later. The file `frontend/.nvmrc` names the Node version that the project uses. For the window program, you need Rust. On Windows, install it with `winget install Rustlang.Rustup`. Rust on Windows also needs the Visual Studio Build Tools with the workload "Desktop development with C++". The file `shell/rust-toolchain.toml` names the Rust version, and rustup installs it at the first build. On Linux, the window program is built in a container, so you need Podman or Docker instead of Rust. To save job ads, you need Google Chrome, or Firefox 140 or later. To send mails from Thunderbird, you need Thunderbird 128 or later.
+To build the app, you need the .NET 10 SDK and Node.js 22.13 or a later 22 version, Node.js 24, or Node.js 26 or later. The file `frontend/.nvmrc` names the Node version that the project uses. For the window program, you need Rust. On Windows, install it with `winget install Rustlang.Rustup`. Rust on Windows also needs the Visual Studio Build Tools with the workload "Desktop development with C++". The file `shell/rust-toolchain.toml` names the Rust version, and rustup installs it at the first build. On Linux, the window program is built in a container, so you need Podman or Docker instead of Rust. To save job ads, you need Google Chrome, or Firefox 140 or later. To send mails from Thunderbird, you need Thunderbird 128 or later.
 
 On Windows:
 

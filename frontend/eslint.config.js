@@ -1,8 +1,9 @@
+import { fixupPluginRules } from '@eslint/compat';
 import js from '@eslint/js';
+import react from '@eslint-react/eslint-plugin';
 import prettier from 'eslint-config-prettier';
 import cssModules from 'eslint-plugin-css-modules';
-import jsxA11y from 'eslint-plugin-jsx-a11y';
-import react from 'eslint-plugin-react';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import reactHooks from 'eslint-plugin-react-hooks';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import globals from 'globals';
@@ -15,10 +16,11 @@ export default tseslint.config(
     files: ['**/*.{ts,tsx}'],
     extends: [
       tseslint.configs.strictTypeChecked,
-      react.configs.flat.recommended,
-      react.configs.flat['jsx-runtime'],
+      react.configs['recommended-typescript'],
+      react.configs['disable-naming-convention'],
+      react.configs['disable-web-api'],
       reactHooks.configs.flat.recommended,
-      jsxA11y.flatConfigs.recommended,
+      jsxA11y.configs.recommended,
     ],
     languageOptions: {
       globals: globals.browser,
@@ -30,11 +32,13 @@ export default tseslint.config(
         tsconfigRootDir: import.meta.dirname,
       },
     },
-    plugins: { 'css-modules': cssModules },
-    settings: { react: { version: 'detect' } },
+    plugins: { 'css-modules': fixupPluginRules(cssModules) },
     rules: {
       'css-modules/no-undef-class': 'error',
       'css-modules/no-unused-class': 'error',
+      // The official Hooks plugin checks purity. Both useContext and use are supported.
+      '@eslint-react/purity': 'off',
+      '@eslint-react/no-use-context': 'off',
       'react-hooks/exhaustive-deps': 'error',
       '@typescript-eslint/no-confusing-void-expression': [
         'error',
@@ -56,7 +60,7 @@ export default tseslint.config(
         'error',
         { ignoreRestSiblings: true },
       ],
-      'jsx-a11y/label-has-associated-control': ['error', { depth: 3 }],
+      'jsx-a11y-x/label-has-associated-control': ['error', { depth: 3 }],
     },
   },
   {

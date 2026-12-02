@@ -90,7 +90,7 @@ export function ActivityForm({
   }
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape in a field asks to close.
+    // eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions -- Escape in a field asks to close.
     <form
       className={classNames(
         styles.form,

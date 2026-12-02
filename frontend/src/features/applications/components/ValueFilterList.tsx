@@ -63,7 +63,7 @@ export function ValueFilterList({
           aria-label="Search values"
           placeholder="Search values…"
           value={search}
-          // eslint-disable-next-line jsx-a11y/no-autofocus -- opened by a click, like a dialog.
+          // eslint-disable-next-line jsx-a11y-x/no-autofocus -- opened by a click, like a dialog.
           autoFocus
           onChange={(e) => setSearch(e.target.value)}
         />

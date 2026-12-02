@@ -14,7 +14,7 @@ public sealed class Program
     {
     }
 
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
         builder.Host.UseDefaultServiceProvider(provider =>
@@ -27,10 +27,11 @@ public sealed class Program
         RefuseRealApp(builder.Services);
 
         WebApplication app = builder.Build();
-        app.Services.GetRequiredService<IStartupValidator>().Validate();
+        await app.Services.GetRequiredService<IAsyncStartupValidator>()
+            .ValidateAsync(app.Lifetime.ApplicationStopping);
         app.Services.MigrateJobManagerDatabase();
         app.UseJobManagerApi();
-        app.Run();
+        await app.RunAsync();
     }
 
     // This server runs beside the real app, for development and the tests. So
