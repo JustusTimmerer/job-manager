@@ -20,10 +20,13 @@ function Find-InnoCompiler {
         (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'),
         (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe')
     )
-    $found = if ($onPath) { $onPath.Source }
-        else {
-            $places | Where-Object { Test-Path $_ } | Select-Object -First 1
-        }
+    # Chocolatey puts an ISCC.exe launcher on PATH. The compiler's own
+    # installation contains the matching license and versioned uninstaller.
+    if ($onPath) { $places += $onPath.Source }
+    $found = $places | Where-Object {
+        (Test-Path -LiteralPath $_ -PathType Leaf) -and
+            (Test-Path -LiteralPath (Join-Path (Split-Path $_) 'license.txt') -PathType Leaf)
+    } | Select-Object -First 1
     if (-not $found) {
         throw ('Inno Setup 6.3 or later is missing. Install it with ' +
             '"winget install JRSoftware.InnoSetup", then run this ' +
