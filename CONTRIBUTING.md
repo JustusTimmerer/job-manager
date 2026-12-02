@@ -27,6 +27,8 @@ The hooks stop commits and merges on `develop` and `main`. They also check the v
 
 The repository uses git-flow, a Git branching model with separate branches for features, releases, and hotfixes. The branch `develop` holds the next version. The branch `main` holds the releases.
 
+Open feature PRs from `feature/<name>` into `develop`. This includes features contributed from forks. Dependabot may open its own update PRs into `develop`. Promote releases from this repository's `develop` into `main`. Maintainer `release/*` and `hotfix/*` branches can target either protected branch. Only JustusTimmerer may merge a checked PR into `main`. Both protected branches require a PR and passing checks, including GitFlow, and reject direct pushes, force pushes and deletion.
+
 1. Run `git fetch upstream`. Start a feature branch from the current `develop` of the original repository: `git switch --no-track -c feature/<name> upstream/develop`. The branch name must start with `feature/`.
 2. Make your change in small commits. Write each commit message in plain English.
 3. Raise the version, as the next section says.

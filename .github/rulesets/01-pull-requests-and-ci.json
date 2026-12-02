@@ -37,6 +37,10 @@
       "parameters": {
         "required_status_checks": [
           {
+            "context": "GitFlow",
+            "integration_id": 15368
+          },
+          {
             "context": "Firefox add-on",
             "integration_id": 15368
           },
