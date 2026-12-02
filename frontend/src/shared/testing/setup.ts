@@ -23,7 +23,7 @@ Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
 });
 
 beforeAll(() => {
-  server.listen({ onUnhandledRequest: 'error' });
+  server.listen({ onUnhandledFrame: 'error' });
 });
 beforeEach(() => {
   vi.stubGlobal('EventSource', FakeEventSource);

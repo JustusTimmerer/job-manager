@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Send to Job Manager",
-  "version": "1.0.5.1",
+  "version": "1.0.5.2",
   "description": "Sends a copy of the selected mails to the Job Manager desktop app.",
   "browser_specific_settings": {
     "gecko": {

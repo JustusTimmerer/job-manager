@@ -21,8 +21,8 @@ The runtime packages carry their own `THIRD-PARTY-NOTICES.TXT` for the code insi
 
 | Component | Version | License | Project |
 | --- | --- | --- | --- |
-| Microsoft.Data.Sqlite | 10.0.15 | MIT | https://learn.microsoft.com/dotnet/standard/data/sqlite/ |
-| Microsoft.Data.Sqlite.Core | 10.0.15 | MIT | https://learn.microsoft.com/dotnet/standard/data/sqlite/ |
+| Microsoft.Data.Sqlite | 11.0.0 | MIT | https://learn.microsoft.com/dotnet/standard/data/sqlite/ |
+| Microsoft.Data.Sqlite.Core | 11.0.0 | MIT | https://learn.microsoft.com/dotnet/standard/data/sqlite/ |
 | Microsoft.EntityFrameworkCore | 10.0.15 | MIT | https://github.com/dotnet/efcore |
 | Microsoft.EntityFrameworkCore.Abstractions | 10.0.15 | MIT | https://github.com/dotnet/efcore |
 | Microsoft.EntityFrameworkCore.Relational | 10.0.15 | MIT | https://github.com/dotnet/efcore |
@@ -30,14 +30,14 @@ The runtime packages carry their own `THIRD-PARTY-NOTICES.TXT` for the code insi
 | Microsoft.EntityFrameworkCore.Sqlite.Core | 10.0.15 | MIT | https://github.com/dotnet/efcore |
 | Microsoft.Extensions.Caching.Abstractions | 10.0.15 | MIT | https://github.com/dotnet/runtime |
 | Microsoft.Extensions.Caching.Memory | 10.0.15 | MIT | https://github.com/dotnet/runtime |
-| Microsoft.Extensions.Configuration.Abstractions | 10.0.15 | MIT | https://github.com/dotnet/runtime |
+| Microsoft.Extensions.Configuration.Abstractions | 11.0.0 | MIT | https://github.com/dotnet/runtime |
 | Microsoft.Extensions.DependencyInjection | 10.0.15 | MIT | https://github.com/dotnet/runtime |
-| Microsoft.Extensions.DependencyInjection.Abstractions | 10.0.15 | MIT | https://github.com/dotnet/runtime |
+| Microsoft.Extensions.DependencyInjection.Abstractions | 11.0.0 | MIT | https://github.com/dotnet/runtime |
 | Microsoft.Extensions.DependencyModel | 10.0.15 | MIT | https://github.com/dotnet/runtime |
 | Microsoft.Extensions.Logging | 10.0.15 | MIT | https://github.com/dotnet/runtime |
 | Microsoft.Extensions.Logging.Abstractions | 10.0.15 | MIT | https://github.com/dotnet/runtime |
-| Microsoft.Extensions.Options | 10.0.15 | MIT | https://github.com/dotnet/runtime |
-| Microsoft.Extensions.Primitives | 10.0.15 | MIT | https://github.com/dotnet/runtime |
+| Microsoft.Extensions.Options | 11.0.0 | MIT | https://github.com/dotnet/runtime |
+| Microsoft.Extensions.Primitives | 11.0.0 | MIT | https://github.com/dotnet/runtime |
 | System.Security.Cryptography.Pkcs | 10.0.13 | MIT | https://github.com/dotnet/runtime |
 | Microsoft.IO.RecyclableMemoryStream | 3.0.1 | MIT | https://github.com/microsoft/Microsoft.IO.RecyclableMemoryStream |
 | Microsoft.Maui.Graphics | 10.0.110 | MIT | https://github.com/dotnet/maui |
@@ -45,16 +45,17 @@ The runtime packages carry their own `THIRD-PARTY-NOTICES.TXT` for the code insi
 | OpenMcdf (used by MsgReader) | 3.3.0 | MPL-2.0 | https://openmcdf.github.io/openmcdf/ |
 | RtfPipe (used by MsgReader) | 2.0.7677.4303 | MIT (see note) | https://github.com/erdomke/RtfPipe |
 | UTF.Unknown (used by MsgReader) | 2.7.0 | MPL-1.1 | https://github.com/CharsetDetector/UTF-unknown |
-| SQLitePCLRaw.bundle_e_sqlite3 | 2.1.13 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
-| SQLitePCLRaw.core | 2.1.13 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
-| SQLitePCLRaw.lib.e_sqlite3 (contains SQLite) | 2.1.13 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
-| SQLitePCLRaw.provider.e_sqlite3 | 2.1.13 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
+| SQLite (native database engine) | 3.53.4 | Public domain | https://sqlite.org/ |
+| SQLitePCLRaw.bundle_e_sqlite3 | 3.0.5 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
+| SQLitePCLRaw.config.e_sqlite3 | 3.0.5 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
+| SQLitePCLRaw.core | 3.0.5 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
+| SQLitePCLRaw.provider.e_sqlite3 | 3.0.5 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
 
 Note on RtfPipe: its package states no license. The `LICENSE` file in its repository holds the MIT License.
 
 ## SQLite
 
-`SQLitePCLRaw.lib.e_sqlite3` contains the SQLite database engine as a native library. SQLite is in the public domain. See https://sqlite.org/copyright.html.
+The `SQLite` NuGet package contains the SQLite database engine as a native library. SQLite is in the public domain. See https://sqlite.org/copyright.html.
 
 ## Rust crates in the window program
 

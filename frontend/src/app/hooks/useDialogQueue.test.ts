@@ -70,9 +70,10 @@ describe('useDialogQueue', () => {
     expect(takes.jobAds).toBe(1);
   });
 
-  it('ignores a close that names another dialog', () => {
-    servePendingItemsInOrder();
+  it('ignores a close that names another dialog', async () => {
+    const takes = servePendingItemsInOrder();
     const { result } = renderQueue();
+    await waitFor(() => expect(takes.mails).toBe(1));
     act(() => result.current.open({ type: 'settings' }));
     const key = openKey(result.current.dialog);
 
@@ -81,9 +82,10 @@ describe('useDialogQueue', () => {
     expect(result.current.dialog?.key).toBe(key);
   });
 
-  it('replaces only the dialog that the request names', () => {
-    servePendingItemsInOrder();
+  it('replaces only the dialog that the request names', async () => {
+    const takes = servePendingItemsInOrder();
     const { result } = renderQueue();
+    await waitFor(() => expect(takes.mails).toBe(1));
     act(() => result.current.open({ type: 'settings' }));
     const key = openKey(result.current.dialog);
 

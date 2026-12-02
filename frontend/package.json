@@ -40,12 +40,16 @@
     "globals": "^17.14.0",
     "jsdom": "^29.1.1",
     "lightningcss": "^1.33.0",
-    "msw": "^2.15.0",
+    "msw": "^3.0.8",
     "prettier": "3.9.9",
-    "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
     "typescript-native": "npm:typescript@^7.0.2",
     "vite": "^8.3.3",
     "vitest": "^5.0.3"
+  },
+  "overrides": {
+    "eslint-plugin-jsx-a11y-x": {
+      "minimatch": "^11.0.10"
+    }
   }
 }

@@ -14,7 +14,7 @@
   <PropertyGroup>
     <!-- Major.Minor.Feature.Patch. Each feature branch raises it, and the pre-push hook
          checks that (README, "Branches and pull requests"). The installer builds read it. -->
-    <Version>1.0.5.1</Version>
+    <Version>1.0.5.2</Version>
   </PropertyGroup>
 
   <PropertyGroup>
