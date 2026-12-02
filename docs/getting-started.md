@@ -91,7 +91,7 @@ An older setup does not install over a newer version. It shows a message and sto
 
 On Ubuntu 24.04 or Debian, close Job Manager and install the newer package over the old one, for example `sudo apt install ./job-manager_1.0.4.0_amd64.deb`. Apt replaces the program. When you start Job Manager again, it replaces its copy of the extension with the new files.
 
-An update keeps your applications, mails and settings. The update to 1.0.5.0 deletes the own mail addresses that earlier versions saved, because the app no longer uses them. The backup before the update keeps them. After an update, Chrome still runs the old files of the extension. Open `chrome://extensions` and click the reload button of Send to Job Manager, or close Chrome and start it again. On Linux, start Job Manager first. Firefox does not update the add-on by itself. Install the file of the newer version, as [Install the Firefox add-on](#install-the-firefox-add-on) describes.
+An update keeps your applications, mails and settings. The update to 1.0.5.0 deletes the own mail addresses that earlier versions saved, because the app no longer uses them. The backup before the update keeps them. Desktop updates within the same API major work with the installed browser and mail add-ons. When a new Chrome extension is included, Chrome still runs the old files of the extension. Open `chrome://extensions` and click the reload button of Send to Job Manager, or close Chrome and start it again. On Linux, start Job Manager first. Firefox updates add-ons installed from a Mozilla listing when automatic updates are enabled.
 
 An update of the app does not update the Thunderbird add-in. If you installed the add-in from a file, pack it again and install the new file, as [Install the Thunderbird add-in](#install-the-thunderbird-add-in) describes.
 
@@ -119,14 +119,7 @@ Which folder Chrome loads depends on how you got Job Manager:
 
 ## Install the Firefox add-on
 
-The add-on needs Firefox 140 or later. It also works in the Firefox Flatpak. The add-on is not listed on addons.mozilla.org, so you install it from a file:
-
-1. Download `send-to-job-manager-firefox-<version>.xpi` from the [Releases page](https://github.com/JustusTimmerer/job-manager/releases).
-2. In Firefox, open `about:addons`.
-3. Click the gear button and select Install Add-on From File.
-4. Select the file that you downloaded.
-5. Firefox lists the permissions and the data that the add-on sends. Click Add.
-6. Optional: pin the add-on to the toolbar to get a one-click button. Click the Extensions button in the toolbar, then the gear button next to Send to Job Manager, then Pin to Toolbar.
+The add-on needs Firefox 140 or later on a computer running Job Manager. It also works in the Firefox Flatpak. When the Mozilla listing is available, the [Releases page](https://github.com/JustusTimmerer/job-manager/releases) will link to it. Follow the link and choose **Add to Firefox**. Until the listing is available, developers can [load the add-on temporarily](development.md#build-the-installers).
 
 The add-on sends the address and the text of the page to Job Manager. Firefox calls this data browsing activity and website content. The add-on sends it only to the app on your computer, on port 47811. Firefox does not apply a host permission that names a port, so it treats each job ad as a request from another origin and asks the app first with a preflight request. Job Manager answers this preflight for Firefox add-ons, but only on its two routes for add-ons, `POST /api/captures` and `POST /api/mail-imports`.
 

@@ -27,6 +27,8 @@ The hooks stop commits and merges on `develop` and `main`. They also check the v
 
 The repository uses git-flow, a Git branching model with separate branches for features, releases, and hotfixes. The branch `develop` holds the next version. The branch `main` holds the releases.
 
+Open feature PRs from `feature/<name>` into `develop`. This includes features contributed from forks. Dependabot may open its own update PRs into `develop`. Promote releases from this repository's `develop` into `main`. Maintainer `release/*` and `hotfix/*` branches can target either protected branch. Only JustusTimmerer may merge a checked PR into `main`. Both protected branches require a PR and passing checks, including GitFlow, and reject direct pushes, force pushes and deletion.
+
 1. Run `git fetch upstream`. Start a feature branch from the current `develop` of the original repository: `git switch --no-track -c feature/<name> upstream/develop`. The branch name must start with `feature/`.
 2. Make your change in small commits. Write each commit message in plain English.
 3. Raise the version, as the next section says.
@@ -37,7 +39,7 @@ The repository uses git-flow, a Git branching model with separate branches for f
 
 ## Raise the version
 
-The version has four numbers: Major.Minor.Feature.Patch. It is `<Version>` in `Directory.Build.props`. Set `"version"` in `extension/manifest.json` and in `thunderbird/manifest.json` to the same number. If a number differs, a unit test fails. The Firefox add-on takes its version from `extension/manifest.json`.
+Job Manager, Chrome, Firefox, Thunderbird and Outlook each have a four-part release version. Raise only the versions of the products being released. A change to the API between the desktop app and its add-ons gets a new major across all five. The [version table](docs/development.md#versions) lists where to edit each number.
 
 - If your branch adds a feature, raise the third number by one and set the fourth to 0. Example: `1.0.4.0` becomes `1.0.5.0`.
 - If your branch only fixes a bug or makes a small change, raise the fourth number by one. Example: `1.0.4.0` becomes `1.0.4.1`.

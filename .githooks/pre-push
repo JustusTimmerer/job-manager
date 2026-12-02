@@ -4,8 +4,28 @@
 remote="$1"
 
 version_of() {
-  git show "$1:Directory.Build.props" 2>/dev/null \
-    | sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' | head -n 1
+  case "$2" in
+    */manifest.json)
+      git show "$1:$2" | sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p'
+      ;;
+    firefox/VERSION)
+      if git cat-file -e "$1:$2" 2>/dev/null; then
+        git show "$1:$2"
+      else
+        # Older Firefox packages took the Chrome manifest version.
+        version_of "$1" extension/manifest.json
+      fi
+      ;;
+    *)
+      version=$(git show "$1:$2" | sed -n 's:.*<Version>\([^<]*\)</Version>.*:\1:p')
+      if [ -z "$version" ] && [ "$2" != Directory.Build.props ]; then
+        # Older Outlook builds inherited the desktop product version.
+        version_of "$1" Directory.Build.props
+      else
+        echo "$version"
+      fi
+      ;;
+  esac
 }
 
 # Each part compares as a number, and a missing part counts as 0.
@@ -43,13 +63,21 @@ while read -r local_ref local_sha remote_ref remote_sha; do
             echo "Push through a named remote, not an address." >&2
             exit 1
           fi
-          branch_version=$(version_of "$local_sha")
-          develop_version=$(version_of "refs/remotes/$remote/develop")
-          if ! is_newer "${branch_version:-0}" "${develop_version:-0}"; then
-            echo "The version of '${remote_ref#refs/heads/}' (${branch_version:-none}) must be higher than the version of develop on '$remote' (${develop_version:-none})." >&2
-            echo "Raise <Version> in Directory.Build.props: the third number for a new feature, the fourth for a fix or a small change." >&2
-            echo "Give \"version\" in extension/manifest.json the same number." >&2
-            echo "If develop moved on, run 'git fetch' and merge develop first." >&2
+          base="refs/remotes/$remote/develop"
+          advanced=false
+          for file in Directory.Build.props extension/manifest.json firefox/VERSION thunderbird/manifest.json outlook/JobManager.OutlookAddin/JobManager.OutlookAddin.csproj; do
+            current=$(version_of "$local_sha" "$file")
+            previous=$(version_of "$base" "$file")
+            if is_newer "$previous" "$current"; then
+              echo "$file is behind $remote/develop ($current versus $previous). Merge develop before pushing." >&2
+              exit 1
+            fi
+            if is_newer "$current" "$previous"; then
+              advanced=true
+            fi
+          done
+          if [ "$advanced" = false ]; then
+            echo "Raise the release version of the desktop app or the add-on being released. See docs/development.md#versions." >&2
             exit 1
           fi
           ;;

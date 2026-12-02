@@ -6,8 +6,10 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <RootNamespace>JobManager.OutlookAddin</RootNamespace>
     <AssemblyName>JobManager.OutlookAddin</AssemblyName>
+    <Version>1.0.5.2</Version>
+    <!-- Classic Outlook COM registration uses this assembly identity. -->
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <FileVersion>$(Version)</FileVersion>
     <Product>Job Manager Outlook add-in</Product>
   </PropertyGroup>
 

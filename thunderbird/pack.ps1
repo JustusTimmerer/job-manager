@@ -28,6 +28,8 @@ if (Test-Path -LiteralPath $xpi) { Remove-Item -LiteralPath $xpi -Force }
 # whose entry name holds a backslash.
 $archive = [System.IO.Compression.ZipFile]::Open($xpi, 'Create')
 try {
+    [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+        $archive, (Join-Path $PSScriptRoot '../LICENSE'), 'LICENSE', 'Optimal') | Out-Null
     foreach ($file in $files) {
         $source = Join-Path $PSScriptRoot ($file -split '/' -join [IO.Path]::DirectorySeparatorChar)
         [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
