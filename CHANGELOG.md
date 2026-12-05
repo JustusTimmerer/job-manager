@@ -9,7 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 ### Added
 
 - Export and import of the whole database in the Settings dialog, while the app runs. Export offers a complete copy as a download. Import replaces the database with a chosen file after a warning, refuses any file that is not a Job Manager database at a known schema version, and updates an older one as at a start. Requests that run finish before the import, and a window that still shows the replaced database loads again instead of saving old data. Only the window of Job Manager can export or import: both need a key that the server gives only to the window program.
-- A Firefox add-on for Firefox 140 or later, built from the same code as the Chrome extension. `node firefox/pack.mjs` builds the add-on file, which Mozilla signs. You install the signed file in Firefox from the add-ons page.
+- A Firefox add-on for Firefox 140 or later, built from the same code as the Chrome extension. `node firefox/pack.mjs` builds the add-on file, which Mozilla signs. Install [Send to Job Manager from Mozilla Add-ons](https://addons.mozilla.org/addon/send-to-job-manager/).
 - An add-in for Thunderbird 128 or later on Windows and Linux. It sends a copy of the selected mails to the app, from the right-click menu of the mail list or from the toolbar of an open mail. A notification tells when a mail did not reach the app. The script `thunderbird/pack.ps1` packs the add-in as an `.xpi` file.
 
 ### Changed
