@@ -18,7 +18,7 @@ Thank you for your interest. This file tells you how to send a change. The [READ
    git config core.hooksPath .githooks
    ```
 
-4. Install the tools listed under [Requirements](docs/getting-started.md#requirements): the .NET 10 SDK, Node.js, and Google Chrome.
+4. To work on the code, follow the [build requirements](docs/development.md#requirements) and [build and start the app](docs/development.md#build-and-start-the-app).
 5. If your fork has no `develop`, run `git fetch upstream` and then `git push origin upstream/develop:refs/heads/develop` once.
 
 The hooks stop commits and merges on `develop` and `main`. They also check the version before a push, against `develop` of the remote that you push to. For you, this remote is your fork. The hooks stop each later push to `develop`, so keep the `develop` of your fork current with "Sync fork" on GitHub. The guide section [Branches and pull requests](docs/development.md#branches-and-pull-requests) explains the hooks.
