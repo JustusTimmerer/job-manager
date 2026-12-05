@@ -1,6 +1,45 @@
 # Developing Job Manager
 
-[How it works](#how-it-works) · [Development](#development) · [Build the installers](#build-the-installers)
+[Requirements](#requirements) · [Build and start the app](#build-and-start-the-app) · [Run a development instance](#development) · [Build the installers](#build-the-installers)
+
+## Requirements
+
+Install the .NET 10 SDK and the [project's Node.js version](../frontend/.nvmrc). The frontend also accepts Node.js 22 from 22.13 onward, Node.js 24, or Node.js 26 and later. The extraction and UI tests use Google Chrome.
+
+- **Windows** needs the Microsoft Edge WebView2 Runtime to open the desktop window. To build it, install Rust with `winget install Rustlang.Rustup` and the Visual Studio Build Tools with the **Desktop development with C++** workload. Rustup installs the [project's Rust toolchain](../shell/rust-toolchain.toml) at the first build.
+- **Linux** uses PowerShell 7 and Podman or Docker to build the window program. To run it, you need WebKitGTK 2.40 or later with its 4.1 interface, GTK 3.24, and glibc 2.34 or later. On Ubuntu 22.04 or Debian 12 and newer, install the libraries with `sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0`.
+
+If Windows blocks the repository's PowerShell scripts, allow them for the current PowerShell session with this command.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+```
+
+## Build and start the app
+
+1. Open a terminal in the repository folder.
+2. Run the command for your platform. The build also installs the frontend packages and builds the UI.
+
+   On Windows, build the server and the window program, then copy the window program next to the server.
+
+   ```
+   dotnet publish src/JobManager -c Release -o publish
+   cargo build --release --locked --manifest-path shell/Cargo.toml
+   copy shell\target\release\job-manager.exe publish\JobManager.exe
+   ```
+
+   On Linux, build the server and use PowerShell 7 to build the window program in a container.
+
+   ```
+   dotnet publish src/JobManager -c Release -r linux-x64 --self-contained -o publish
+   pwsh shell/build-linux.ps1 -Out publish
+   ```
+
+3. Start `publish\JobManager.exe` on Windows or `publish/job-manager` on Linux.
+
+`shell/build-linux.ps1` uses Podman, or Docker if Podman is missing. Before it builds the window program, it runs rustfmt, clippy, and the unit tests of the window program, and clippy for Windows. A finding of one of them stops the build. The container is Ubuntu 22.04, so the program runs on that system and on newer ones.
+
+For day-to-day work, [run a development instance with its own database](#development).
 
 ## How it works
 
@@ -35,7 +74,7 @@ Hot reload updates the UI each time you save a frontend file. To work on the UI 
 
 1. Build the app once: `dotnet build src/JobManager`, and on Windows `cargo build --locked --manifest-path shell/Cargo.toml`.
 2. In the `frontend` folder, run `npm ci` and then `npm run dev`.
-3. In a second PowerShell window, start a development instance that accepts the Vite dev server. If PowerShell refuses to run scripts, see the execution policy under Requirements.
+3. In a second PowerShell window, start a development instance that accepts the Vite dev server. If PowerShell refuses to run scripts, see [Requirements](#requirements).
 
    ```powershell
    tools\start-dev.ps1 -DataDir C:\Temp\JobManagerDev -UiUrl http://localhost:5173
@@ -61,6 +100,17 @@ The export and the import of the database need the key of the window (see Securi
 
 If `src/JobManager/wwwroot` is missing, a Debug build builds the UI. Otherwise it uses the existing files. If you change the frontend without the dev server, run `npm run build` in the `frontend` folder.
 
+### Run add-ons from a source checkout
+
+- **Chrome.** Open `chrome://extensions`, enable **Developer mode**, and use **Load unpacked** to select the repository's `extension` folder.
+- **Firefox.** Build the XPI and load it temporarily in `about:debugging` as described in [Build the installers](#build-the-installers).
+- **Thunderbird.** Run `thunderbird\pack.ps1` in PowerShell on Windows or `pwsh thunderbird/pack.ps1` on Linux. Install the resulting `thunderbird/out/send-mail-to-job-manager-<version>.xpi` through [Add-ons and Themes](getting-started.md#install-the-thunderbird-add-in).
+- **Classic Outlook for Windows.** Close Outlook, run `outlook\install.ps1` in PowerShell, and restart Outlook. The script registers the add-in for the current Windows user. Use `-WhatIf` to preview the changes. To remove this copy, close Outlook, run `outlook\uninstall.ps1`, and restart Outlook.
+
+If you switch from the Outlook install script to the Windows installer, the setup shows that another copy of the add-in is active. Selecting **Turn on the Outlook add-in** transfers the registration to the installed copy. Running `outlook\uninstall.ps1` after that would also remove the new registration. Close Outlook before deleting the unused files in `%LOCALAPPDATA%\JobManager\OutlookAddin`.
+
+The Outlook add-in uses port 47811 by default. When testing with a development instance, you can start Outlook with `JOBMANAGER_PORT` set to the instance's port (1–65535). Keep the setting local to the test process because Job Manager reads the same variable.
+
 ## Build the installers
 
 The scripts in the folder `installer` build the Windows setup and the Linux package. They write both into `installer\out`. The version comes from `<Version>` in `Directory.Build.props`. Next to the requirements of the app build, you need Inno Setup 6.3 or later for the setup, and Podman or Docker for the Linux package. To install Inno Setup, run `winget install JRSoftware.InnoSetup`.
@@ -81,7 +131,7 @@ To build and test the Linux package, do these steps in PowerShell. On Windows, s
 
 On Linux, `installer/build-appimage.sh installer/out/job-manager_<version>_amd64.deb` builds the x86-64 AppImage next to the Debian package. The build uses Bash, GNU ar and tar, zstd, curl and mksquashfs.
 
-If PowerShell refuses to run scripts, see the execution policy under Requirements.
+If PowerShell refuses to run scripts, see [Requirements](#requirements).
 
 ## Branches and pull requests
 
@@ -202,7 +252,7 @@ After you change a file in `tests/ui`, run `npm run typecheck`, `npm run lint` a
 The folder `tests/linux` starts the Linux version in a container with a virtual display. It adds sample data and checks the API and the link opening. It checks that the window program and its server end on SIGTERM, and that the server ends by itself when the window program is killed. It checks that a second start restores and focuses the minimized window of the running instance, and that WebKit keeps its data in the data folder of the instance. It checks that a download, such as Save .eml of a mail, asks for its place in a Save As dialog. A file at that place stays while the dialog asks whether to replace it, and also when you refuse. The download replaces it when you agree, and it stops when you close the dialog. It shows the message box of three start-up errors: a port that another program holds, a server that ends early, and a running instance that does not answer. It saves a screenshot of the window. Last, it runs `tools/start-dev.ps1` in PowerShell 7. It checks that the script refuses the real port and the real data folder, and that it starts a separate instance. It also checks that a new account without `~/.local/share` keeps its data in its home folder.
 
 1. On Windows, start Docker Desktop. On Linux, the script uses Podman, or Docker if Podman is missing.
-2. In PowerShell, run `tests\linux\run.ps1`. If PowerShell refuses to run scripts, see the execution policy under Requirements.
+2. In PowerShell, run `tests\linux\run.ps1`. If PowerShell refuses to run scripts, see [Requirements](#requirements).
 3. Open `tests\linux\output\linux-window.png`.
 
 The script builds the Linux version into `tests\linux\publish`. The log of the app is in `tests\linux\output\app.log`, and the screenshots of the start-up errors are `tests\linux\output\start-error-*.png`.
