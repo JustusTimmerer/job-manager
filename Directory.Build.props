@@ -19,7 +19,7 @@
   <PropertyGroup>
     <!-- Pinned rather than floating, because a floating version changes the rule set
          without a code change. -->
-    <SonarAnalyzerVersion>10.35.0.4138</SonarAnalyzerVersion>
+    <SonarAnalyzerVersion>10.38.0.16364</SonarAnalyzerVersion>
   </PropertyGroup>
 
   <ItemGroup>
